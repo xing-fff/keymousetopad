@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>键鼠转手柄 · THE FINALS 国服</title>
+<style>
+:root{
+  --bg:#0f1117; --bg2:#141822; --card:#171b26; --line:#242a3a;
+  --text:#e8ecf4; --dim:#8d96a8; --accent:#2f6bff; --accent2:#5b8cff;
+  --green:#2ecc71; --amber:#f0a020; --red:#f05454;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:60px;gap:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:.5px}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,var(--accent),#8a5cff);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+nav{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:10px;font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-blue{background:var(--accent);color:#fff}
+.btn-blue:hover{background:var(--accent2)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:#3a4460}
+.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:8px}
+
+/* 头图 */
+.hero{padding:78px 0 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:520px;background:radial-gradient(600px 300px at 50% 40%,rgba(47,107,255,.22),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.tag{display:inline-block;font-size:12.5px;color:#9dbcff;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.28);border-radius:999px;padding:3px 12px;margin-bottom:18px}
+.hero h1{font-size:44px;line-height:1.25;letter-spacing:.5px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent2),#a882ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin-top:16px;color:var(--dim);font-size:16px;max-width:640px}
+.hero .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.hero .meta b{color:var(--text);font-weight:600}
+
+/* 通用段 */
+section{padding:58px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;letter-spacing:.5px;margin-bottom:8px}
+.lead{color:var(--dim);margin-bottom:30px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:15.5px;margin-bottom:6px}
+.card p{color:var(--dim);font-size:13.5px;line-height:1.65}
+.card .ico{width:34px;height:34px;border-radius:9px;background:rgba(47,107,255,.14);display:grid;place-items:center;font-size:16px;margin-bottom:12px}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
+.step h4{font-size:14.5px;margin-bottom:4px}
+.step p{color:var(--dim);font-size:13px;line-height:1.6}
+
+/* 激活说明 */
+.act{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.act .card{display:flex;flex-direction:column;gap:8px}
+.code{display:inline-block;background:#0d1016;border:1px solid var(--line);color:#9dbcff;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;font-size:13px}
+.note{color:var(--amber);font-size:13px;margin-top:14px}
+
+/* 下载 */
+.dl{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#151c2d,#141824);border:1px solid #2a3550;border-radius:16px;padding:26px}
+.dl h3{font-size:19px;margin-bottom:6px}
+.dl p{color:var(--dim);font-size:13.5px;margin:0}
+.dl small{display:block;color:#6f7a90;font-size:12px;margin-top:8px}
+.dl .btns{display:flex;gap:10px;flex-wrap:wrap}
+.dl .btns a{display:block;text-align:center;line-height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600}
+.dl .btns .p{background:var(--accent);color:#fff}
+.dl .btns .s{background:#1c2231;border:1px solid var(--line);color:var(--text)}
+
+/* 校验 */
+.verify{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.verify input,.verify textarea{width:100%;background:#0d1016;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;font:13.5px/1.5 "Microsoft YaHei",Consolas,monospace;resize:vertical;outline:none}
+.verify input:focus,.verify textarea:focus{border-color:var(--accent)}
+.verify .row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.verify .row button{height:38px}
+.vres{grid-column:1/-1;font-size:14px;min-height:22px}
+.vres.ok{color:var(--green)}
+.vres.bad{color:var(--red)}
+
+/* 购买 */
+.buy{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.buy p{color:var(--dim);font-size:13.5px;margin:0}
+.buy .price{font-size:28px;font-weight:700;color:var(--text)}
+.buy .price small{font-size:13px;color:var(--dim);font-weight:400;margin-left:6px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";float:right;color:var(--dim)}
+details[open] summary:after{content:"–"}
+details p{color:var(--dim);font-size:13.5px;margin-top:9px;line-height:1.75}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:#667085;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+kbd{font-family:Consolas,monospace;background:#0d1016;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:#c7d2e8;font-size:13px}
+
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .act,.verify{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  nav{display:none}
+}
+@media(max-width:520px){
+  .grid,.steps{grid-template-columns:1fr}
+  .dl,.buy{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><i>手</i>键鼠转手柄</div>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#how">上手</a>
+      <a href="#activate">激活</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-blue btn-sm" href="#download">立即下载</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="tag">THE FINALS 国服 · 虚拟手柄 v2.1</div>
+    <h1>让键鼠变成一只<br><span>虚拟 Xbox 手柄</span></h1>
+    <p class="sub">不用买转换器硬件。程序把鼠标和键盘实时映射成一只虚拟 Xbox 360 手柄，游戏识别为手柄，自带的辅助瞄准和转向平滑跟着生效。只发输入信号，不碰游戏内存。</p>
+    <div class="cta">
+      <a class="btn btn-blue" href="#download">下载 Windows 版</a>
+      <a class="btn btn-ghost" href="#how">先看怎么用</a>
+    </div>
+    <div class="meta">
+      <span><b>Windows 10 / 11</b> 64 位</span>
+      <span><b>无需硬件</b> · 虚拟手柄驱动</span>
+      <span><b>一机一码</b> · 永久授权</span>
+      <span><b>全程中文界面</b></span>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>功能</h2>
+    <p class="lead">专门为「键鼠打手柄局」做的转换器：手感可调、不抢鼠标、不冲突。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>虚拟手柄，原生识别</h3>
+        <p>基于 ViGEmBus 的虚拟 Xbox 360 控制器，游戏里直接显示为手柄，不用装任何硬件。</p>
+      </div>
+      <div class="card">
+        <div class="ico">↗</div>
+        <h3>鼠标转右摇杆</h3>
+        <p>鼠标移动换算成右摇杆推量，支持平滑、曲线、死区，甩枪和跟枪都能调。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌖</div>
+        <h3>开镜灵敏度</h3>
+        <p>右键开镜自动切到单独的灵敏度倍率，平时转身快、开镜跟得稳。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⇅</div>
+        <h3>输出频率可调</h3>
+        <p>60–500 Hz 可调，手感更跟手；默认 125 Hz，低配机器也稳。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✓</div>
+        <h3>不抢鼠标、不冲突</h3>
+        <p>「屏蔽物理鼠标」与「键盘也映射」默认关闭，鼠标照常移动、键盘照常用。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⏻</div>
+        <h3>只对游戏生效</h3>
+        <p>自动检测游戏前台，切到桌面立即停止输出；<kbd>F8</kbd> 随时开关，<kbd>F9</kbd> 退出。</p>
+      </div>
+      <div class="card">
+        <div class="ico">↺</div>
+        <h3>一键恢复默认</h3>
+        <p>调乱了点一下回到出厂手感；所有设置自动保存，下次打开直接沿用。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▣</div>
+        <h3>托盘后台运行</h3>
+        <p>最小化自动收进托盘，不占任务栏；双击托盘点回窗口即可继续调。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⌂</div>
+        <h3>一机一码授权</h3>
+        <p>每台电脑对应一个机器码，授权码离线校验，改码、换机、过期都过不了。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚙</div>
+        <h3>高级设置 · 手感预设</h3>
+        <p>内置「均衡 / 近战 / 狙击」三套预设，可一键切换，也能保存自己的手感。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>开镜分档 · 压枪补偿</h3>
+        <p>低倍 / 中倍 / 高倍三档开镜灵敏度，可用快捷键切换；开火时自动下压对抗后坐力。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✦</div>
+        <h3>调参向导 · 曲线预览</h3>
+        <p>三步问答自动调好转向、开镜和曲线；实时看到曲线形状，热键也能自定义。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>四步上手</h2>
+    <p class="lead">装好驱动以后，每次玩只需要开游戏、开程序。</p>
+    <div class="steps">
+      <div class="step">
+        <h4>装驱动</h4>
+        <p>解压，右键程序 → 以管理员身份运行，按提示装一次 ViGEmBus；包内也带离线安装包。</p>
+      </div>
+      <div class="step">
+        <h4>激活</h4>
+        <p>首次启动会显示机器码，复制发给卖家换授权码，粘贴后点「激活」。</p>
+      </div>
+      <div class="step">
+        <h4>游戏里切输入</h4>
+        <p>打开 THE FINALS 国服，把输入设备 / 瞄准输入改成「手柄 / 控制器」，再切回游戏。</p>
+      </div>
+      <div class="step">
+        <h4>照着感觉调</h4>
+        <p>转向速度、开镜灵敏度、曲线、输出频率四个滑块，调到顺手为止，自动保存。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activate">
+  <div class="wrap">
+    <h2>一机一码激活</h2>
+    <p class="lead">授权码离线校验，不联网也能激活；只在激活时跟卖家交换一次。</p>
+    <div class="act">
+      <div class="card">
+        <h3>买家这边</h3>
+        <p>① 打开程序 → 弹出激活窗口，显示「本机机器码」<br>
+           ② 点「复制机器码」，发给卖家<br>
+           ③ 卖家发来一串 <span class="code">JG1.</span> 开头的授权码<br>
+           ④ 粘贴进程序，点「激活」，下次直接进主界面</p>
+      </div>
+      <div class="card">
+        <h3>说明</h3>
+        <p>· 授权码只对这一台电脑有效，重装系统或换硬件后机器码会变，需重新获取<br>
+           · 可以给授权设置到期日，也可以设成永久<br>
+           · 授权文件存在 <span class="code">%APPDATA%\键鼠转手柄.lic</span></p>
+      </div>
+    </div>
+    <p class="note">提示：别把授权码发给别人，别人机器上激活不了；自己的授权码也别乱贴到公共场所。</p>
+
+    <div class="card" style="margin-top:22px">
+      <h3>授权查询（也可用来验证手上的码）</h3>
+      <p style="margin-bottom:12px">填机器码和授权码，浏览器本地校验签名，不上传任何内容。</p>
+      <div class="verify">
+        <input id="vMc" placeholder="机器码，例如 A7C2-C6F8-0A9B-2198-F2A1">
+        <textarea id="vCode" rows="2" placeholder="授权码（JG1. 开头，可整段粘贴）"></textarea>
+        <div class="row"><button class="btn btn-blue btn-sm" id="vBtn">查询</button><span style="color:var(--dim);font-size:13px">离线校验 · 不联网</span></div>
+        <div class="vres" id="vRes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>下载</h2>
+    <p class="lead">完整包：主程序 + 虚拟手柄驱动安装包 + 使用说明。</p>
+    <div class="dl">
+      <div>
+        <h3>键鼠转手柄 v2.1 · Windows 64 位</h3>
+        <p>约 4 MB · 含 ViGEmBus 驱动安装包 · 解压即用</p>
+        <small>系统要求：Windows 10 / 11 64 位 · 需要管理员权限 · 杀毒软件可能误报，加信任即可</small>
+      </div>
+      <div class="btns">
+        <a class="p" href="keymousetopad-v2.1.zip" download>下载压缩包</a>
+        <a class="s" href="guide.txt" target="_blank" rel="noopener">查看使用说明</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>购买 / 获取授权</h2>
+    <p class="lead">主要在闲鱼售卖，也可以直接加微信或 QQ。把机器码发过来，拿到授权码就能激活。</p>
+    <div class="buy">
+      <div>
+        <p>永久授权 · 一机一码 · 含后续更新</p>
+        <div class="price" id="priceTxt"></div>
+        <p style="margin-top:10px">微信：<span class="code" id="wxTxt">xsz15661171114</span> <button class="btn btn-ghost btn-sm" data-copy="xsz15661171114" style="margin-left:4px">复制</button></p>
+        <p style="margin-top:6px">QQ：<span class="code" id="qqTxt">3058724605</span> <button class="btn btn-ghost btn-sm" data-copy="3058724605" style="margin-left:4px">复制</button></p>
+        <p style="margin-top:6px">闲鱼口令：<span class="code">【闲鱼】https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC CZ356 「这是我的闲鱼号，快来看看吧～」</span></p>
+        <p style="margin-top:6px">闲鱼链接：<a href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener" style="color:#9dbcff">https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC</a></p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn btn-blue" id="buyBtn" href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener">去闲鱼下单</a>
+        <a class="btn btn-ghost" href="#activate">查看激活步骤</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <details open>
+      <summary>会不会影响游戏公平 / 会不会被封号？</summary>
+      <p>程序只把键鼠信号转换成虚拟手柄输入，不读游戏内存、不注入、不改游戏文件。它和硬件转换器（XIM、Cronus 等）是同一类东西：游戏看到的就是一只普通 Xbox 手柄。不过手柄辅助瞄准在各游戏里都属于灰色地带，用不用自己决定。</p>
+    </details>
+    <details>
+      <summary>为什么鼠标会乱闪 / 抢鼠标？</summary>
+      <p>新版本里「屏蔽物理鼠标」和「键盘也映射到手柄」默认都是关的。如果你之前手动勾上过，把它们取消再试；另外「窗口置顶」在某些全屏游戏里会闪，也可以关掉。</p>
+    </details>
+    <details>
+      <summary>游戏里没反应？</summary>
+      <p>按顺序检查：① 游戏设置里的输入设备是否切到了「手柄 / 控制器」；② 程序左上角「游戏」是否显示运行中；③ 按 <kbd>F8</kbd> 看是不是被暂停了；④ 确认虚拟手柄驱动 ViGEmBus 已安装。</p>
+    </details>
+    <details>
+      <summary>换了电脑 / 重装系统还能用吗？</summary>
+      <p>机器码会变，需要找卖家重新要一个对应新机器码的授权码。旧的授权码在别的机器上校验不过。</p>
+    </details>
+    <details>
+      <summary>为什么显示「授权码不属于本机」？</summary>
+      <p>这个码是对另一台电脑签发的，或者你复制的时候漏了开头/结尾。重新复制整段授权码；确认机器码没变。</p>
+    </details>
+    <details>
+      <summary>提示「系统时间异常」？</summary>
+      <p>程序会记录上次运行日期来防时间倒拨。把 Windows 时间同步成正确时间后再打开即可。</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>键鼠转手柄 · THE FINALS 国服</span>
+    <span>本工具仅用于个人娱乐，请遵守所在游戏的用户协议。</span>
+  </div>
+</footer>
+
+<script>
+/* ===== 卖家信息：改这里就行 ===== */
+const CONFIG = {
+  price: "¥ 9.99",
+  wechat: "xsz15661171114",
+  qq: "3058724605",
+  buyUrl: "https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC"
+};
+
+const PUB_X = "HEuMmYkZESYtAKYoUB4jFJJYZ8IltEkQzRjC04Q4ZD4=";
+const PUB_Y = "hWFfaJfYICEt987DwUn1Jrnb9pQNt/nFKPQBAbzkyBg=";
+
+(function(){
+  document.getElementById("priceTxt").innerHTML = CONFIG.price + '<small>永久 · 一机一码</small>';
+  var b = document.getElementById("buyBtn");
+  if (CONFIG.buyUrl && CONFIG.buyUrl !== "#") b.href = CONFIG.buyUrl;
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var done = function(){ var t = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = t; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){}); }
+      else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+
+function b64url(s){
+  s = s.replace(/-/g,"+").replace(/_/g,"/");
+  while (s.length % 4) s += "=";
+  var bin = atob(s), u = new Uint8Array(bin.length);
+  for (var i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function hex(s){
+  var u = new Uint8Array(s.length/2);
+  for (var i=0;i<u.length;i++) u[i] = parseInt(s.substr(i*2,2),16);
+  return u;
+}
+async function verifyLicense(code, machine){
+  code = (code||"").replace(/\s+/g,"");
+  var parts = code.split(".");
+  if (parts.length !== 3 || parts[0] !== "JG1") throw new Error("授权码格式不对（应以 JG1. 开头，共三段）");
+  var payload = b64url(parts[1]), sig = b64url(parts[2]);
+  if (!window.crypto || !crypto.subtle) throw new Error("当前浏览器不支持本地签名校验");
+  var prefix = hex("3059301306072a8648ce3d020106082a8648ce3d03010703420004");
+  var x = b64url(PUB_X), y = b64url(PUB_Y);
+  var spki = new Uint8Array(prefix.length + 64);
+  spki.set(prefix); spki.set(x, prefix.length); spki.set(y, prefix.length + 32);
+  var key = await crypto.subtle.importKey("spki", spki, {name:"ECDSA",namedCurve:"P-256"}, false, ["verify"]);
+  var ok = await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"}, key, sig, payload);
+  if (!ok) throw new Error("签名校验失败：授权码被改过或不是卖家签发的");
+  var text = new TextDecoder().decode(payload), f = text.split("|");
+  if (f.length < 4 || f[0] !== "V1") throw new Error("授权码内容无效");
+  var mc = f[1], exp = f[2], sn = f[3];
+  if (machine && mc.toUpperCase() !== machine.trim().toUpperCase()) {
+    throw new Error("签名有效，但它属于机器码 " + mc + "，和当前输入不一致");
+  }
+  var msg = "签名有效 ✓  机器码：" + mc + "  ·  ";
+  if (exp === "0") msg += "永久授权";
+  else {
+    var d = new Date(exp + "T23:59:59");
+    var expired = d.getTime() < Date.now();
+    msg += "有效期至 " + exp + (expired ? "（已过期）" : "");
+  }
+  msg += "  ·  编号 " + sn;
+  return {msg: msg, expired: exp !== "0" && new Date(exp + "T23:59:59").getTime() < Date.now()};
+}
+
+(function(){
+  var btn = document.getElementById("vBtn"), res = document.getElementById("vRes");
+  if (!btn) return;
+  btn.addEventListener("click", async function(){
+    res.className = "vres";
+    res.textContent = "校验中…";
+    try {
+      var r = await verifyLicense(document.getElementById("vCode").value, document.getElementById("vMc").value);
+      res.className = "vres " + (r.expired ? "bad" : "ok");
+      res.textContent = r.msg;
+    } catch (e) {
+      res.className = "vres bad";
+      res.textContent = e.message || String(e);
+    }
+  });
+})();
+</script>
+</body>
+</html>
