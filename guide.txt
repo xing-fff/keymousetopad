@@ -63,3 +63,12 @@
   乱闪     → 「窗口置顶」关掉；鼠标数据里挑一个稳定的采集方式。
   转不满   → 提高转向速度；按 F8 暂停后用手柄设置里校准摇杆。
   提示授权码无效 → 确认复制的是完整一串、机器码没换过；时间被改乱了就先把系统时间调准。
+
+八、官网与下载
+  官网：https://xing-fff.github.io/keymousetopad/
+  源码仓库：https://github.com/xing-fff/keymousetopad
+  下载主链接：https://xing-fff.github.io/keymousetopad/keymousetopad-v2.1.zip
+  国内下载①：https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.1.zip
+  国内下载②：https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.1.zip
+  使用说明：https://xing-fff.github.io/keymousetopad/guide.txt
+  使用说明加速：https://gh-proxy.com/https://raw.githubusercontent.com/xing-fff/keymousetopad/main/guide.txt
