@@ -3,363 +3,781 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>键鼠转手柄 · THE FINALS 国服</title>
+<title>键鼠转手柄 · THE FINALS 国服 · 虚拟手柄 v2.3</title>
+<meta name="description" content="键鼠转手柄 v2.3：把鼠标键盘实时映射成虚拟 Xbox 360 手柄，支持键盘改键、内置宏、开镜分档、压枪补偿与鼠标界面识别。¥9.99 永久授权，一机一码。">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%235b8def'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='11' y='21' width='42' height='22' rx='11' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M22 28v8M18 32h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='29' r='2.6' fill='white'/%3E%3Ccircle cx='47' cy='35' r='2.6' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0f1117; --bg2:#141822; --card:#171b26; --line:#242a3a;
-  --text:#e8ecf4; --dim:#8d96a8; --accent:#2f6bff; --accent2:#5b8cff;
-  --green:#2ecc71; --amber:#f0a020; --red:#f05454;
+  --bg:#050508;
+  --bg-soft:#090910;
+  --text:#f0eefb;
+  --muted:#9a97b4;
+  --dim:#66637f;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --accent:#7c5cfc;
+  --accent2:#5b8def;
+  --accent3:#b7a4ff;
+  --green:#34d399;
+  --grad:linear-gradient(120deg,#d3c6ff 0%,#a78bfa 34%,#7c5cfc 64%,#5b8def 100%);
+  --grad-btn:linear-gradient(135deg,#8b6cff 0%,#6b5bf0 48%,#5b8def 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:15px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:15px/1.7 "Inter","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+img{display:block;max-width:100%}
+button{font:inherit}
+section[id]{scroll-margin-top:86px}
+.container{width:min(1180px,calc(100% - 48px));margin:0 auto}
 
-/* 顶栏 */
-header{position:sticky;top:0;z-index:20;background:rgba(15,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;height:60px;gap:26px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:.5px}
-.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,var(--accent),#8a5cff);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
-nav{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--dim)}
-nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 22px;border-radius:10px;font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn-blue{background:var(--accent);color:#fff}
-.btn-blue:hover{background:var(--accent2)}
-.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:#3a4460}
-.btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:8px}
+/* ---------- 背景 ---------- */
+.bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:
+  radial-gradient(900px 520px at 78% -8%,rgba(124,92,252,.26),transparent 64%),
+  radial-gradient(760px 480px at -8% 28%,rgba(91,141,239,.15),transparent 66%),
+  radial-gradient(900px 500px at 50% 112%,rgba(124,92,252,.12),transparent 70%),
+  #050508}
+.bgfx::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:68px 68px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 78%)}
+.bgfx::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 40%,rgba(3,3,7,.72) 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.orb.o1{width:430px;height:430px;top:-130px;right:-80px;background:rgba(124,92,252,.34)}
+.orb.o2{width:360px;height:360px;top:46%;left:-170px;background:rgba(91,141,239,.22);animation-delay:-7s}
+.orb.o3{width:320px;height:320px;bottom:-160px;right:12%;background:rgba(183,164,255,.16);animation-delay:-13s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(26px,-22px,0) scale(1.08)}}
 
-/* 头图 */
-.hero{padding:78px 0 64px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:520px;background:radial-gradient(600px 300px at 50% 40%,rgba(47,107,255,.22),transparent 70%);pointer-events:none}
-.hero .wrap{position:relative}
-.tag{display:inline-block;font-size:12.5px;color:#9dbcff;background:rgba(47,107,255,.12);border:1px solid rgba(47,107,255,.28);border-radius:999px;padding:3px 12px;margin-bottom:18px}
-.hero h1{font-size:44px;line-height:1.25;letter-spacing:.5px}
-.hero h1 span{background:linear-gradient(90deg,var(--accent2),#a882ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{margin-top:16px;color:var(--dim);font-size:16px;max-width:640px}
-.hero .cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.hero .meta{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:13px}
-.hero .meta b{color:var(--text);font-weight:600}
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:.25s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:0 10px 30px rgba(124,92,252,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(124,92,252,.48),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-ghost{background:rgba(255,255,255,.035);border-color:var(--line-strong);color:#e8e6f8}
+.btn-ghost:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.26);transform:translateY(-2px)}
+.btn-sm{height:36px;padding:0 15px;font-size:13px;border-radius:10px}
+.btn-wide{width:100%}
 
-/* 通用段 */
-section{padding:58px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;letter-spacing:.5px;margin-bottom:8px}
-.lead{color:var(--dim);margin-bottom:30px;font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{font-size:15.5px;margin-bottom:6px}
-.card p{color:var(--dim);font-size:13.5px;line-height:1.65}
-.card .ico{width:34px;height:34px;border-radius:9px;background:rgba(47,107,255,.14);display:grid;place-items:center;font-size:16px;margin-bottom:12px}
+/* ---------- 顶栏 ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(6,6,13,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;flex:0 0 auto}
+.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--grad);box-shadow:0 0 24px rgba(124,92,252,.42)}
+.brand-mark svg{width:22px;height:22px;color:#fff}
+.brand-name{font-size:15px;line-height:1.2;letter-spacing:.02em}
+.brand-name small{display:block;font-size:9px;letter-spacing:.18em;color:var(--dim);font-weight:700;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:8px 12px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.055)}
+.nav-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.ver-chip{font-size:11px;font-weight:700;letter-spacing:.08em;color:#d9ceff;background:rgba(124,92,252,.14);border:1px solid rgba(124,92,252,.32);padding:4px 9px;border-radius:99px}
+.nav-toggle{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.nav-toggle span{display:block;width:16px;height:1.5px;background:#e6e3f7;border-radius:2px;transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
-/* 步骤 */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
-.step h4{font-size:14.5px;margin-bottom:4px}
-.step p{color:var(--dim);font-size:13px;line-height:1.6}
+/* ---------- 首屏 ---------- */
+.hero{position:relative;padding:154px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding-bottom:70px}
+.hero-copy{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:99px;background:rgba(124,92,252,.1);border:1px solid rgba(124,92,252,.28);font-size:12px;font-weight:500;color:#cec2ff;letter-spacing:.04em;margin-bottom:24px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(52,211,153,.85);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.06;letter-spacing:-.045em;font-weight:800;margin-bottom:24px}
+.hero h1 .br-mobile{display:none}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .lead{max-width:548px;color:var(--muted);font-size:16px;line-height:1.82;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:38px;padding-top:24px;border-top:1px solid var(--line);max-width:580px}
+.hero-stats>div{padding-right:18px;margin-right:18px;border-right:1px solid var(--line)}
+.hero-stats>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stats b{display:block;font-size:21px;font-weight:750;letter-spacing:-.02em;color:#fff;line-height:1.25}
+.hero-stats span{display:block;margin-top:5px;font-size:11.5px;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
 
-/* 激活说明 */
-.act{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.act .card{display:flex;flex-direction:column;gap:8px}
-.code{display:inline-block;background:#0d1016;border:1px solid var(--line);color:#9dbcff;border-radius:6px;padding:1px 7px;font-family:Consolas,monospace;font-size:13px}
-.note{color:var(--amber);font-size:13px;margin-top:14px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+.shot-glow{position:absolute;left:50%;top:50%;width:440px;height:440px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(124,92,252,.46) 0%,rgba(91,141,239,.14) 42%,transparent 70%);filter:blur(26px);pointer-events:none}
+.shot-frame{position:relative;z-index:2;width:min(356px,82vw);border-radius:18px;overflow:hidden;background:rgba(10,10,20,.9);border:1px solid rgba(255,255,255,.14);box-shadow:0 46px 110px rgba(0,0,0,.74),0 0 0 1px rgba(124,92,252,.12);transform:perspective(1200px) rotateY(-8deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hero-visual:hover .shot-frame{transform:perspective(1200px) rotateY(-2deg) rotateX(0) translateY(-5px)}
+.shot-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);font-size:10.5px;color:var(--dim)}
+.shot-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#3b3a52}
+.shot-bar i:nth-child(1){background:#ff5f57}.shot-bar i:nth-child(2){background:#febc2e}.shot-bar i:nth-child(3){background:#28c840}
+.shot-bar span{margin-left:8px;color:#9995b6;letter-spacing:.02em}
+.shot-frame>img{width:100%;height:auto}
+.float-chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(10,10,22,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12px;color:#d9d6ee;box-shadow:0 18px 44px rgba(0,0,0,.5);white-space:nowrap}
+.float-chip b{color:#fff;font-size:15px}
+.float-chip svg{width:15px;height:15px;color:var(--accent3);flex:0 0 auto}
+.chip1{top:9%;left:-3%;color:#d2c6ff;border-color:rgba(124,92,252,.42)}
+.chip2{bottom:15%;right:-4%}
+.chip3{top:53%;left:-8%}
+.chip3 b{margin-right:2px}
 
-/* 下载 */
-.dl{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#151c2d,#141824);border:1px solid #2a3550;border-radius:16px;padding:26px}
-.dl h3{font-size:19px;margin-bottom:6px}
-.dl p{color:var(--dim);font-size:13.5px;margin:0}
-.dl small{display:block;color:#6f7a90;font-size:12px;margin-top:8px}
-.dl .btns{display:flex;gap:10px;flex-wrap:wrap}
-.dl .btns a{display:block;text-align:center;line-height:40px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600}
-.dl .btns .p{background:var(--accent);color:#fff}
-.dl .btns .s{background:#1c2231;border:1px solid var(--line);color:var(--text)}
+/* 滚动条 */
+.ticker{margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);overflow:hidden;padding:15px 0}
+.ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{display:inline-flex;align-items:center;gap:14px;padding:0 26px;color:#8f8ca9;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ticker-track span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex:0 0 auto}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* 校验 */
-.verify{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
-.verify input,.verify textarea{width:100%;background:#0d1016;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;font:13.5px/1.5 "Microsoft YaHei",Consolas,monospace;resize:vertical;outline:none}
-.verify input:focus,.verify textarea:focus{border-color:var(--accent)}
-.verify .row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.verify .row button{height:38px}
-.vres{grid-column:1/-1;font-size:14px;min-height:22px}
-.vres.ok{color:var(--green)}
-.vres.bad{color:var(--red)}
+/* ---------- 通用段 ---------- */
+.section{position:relative;padding:98px 0}
+.section.alt{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-kicker{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent3)}
+.sec-head.center .sec-kicker{justify-content:center}
+.sec-head.center .sec-kicker::before,.sec-head.center .sec-kicker::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(124,92,252,.6))}
+.sec-head.center .sec-kicker::after{background:linear-gradient(90deg,rgba(124,92,252,.6),transparent)}
+.sec-kicker .num{color:#d9ceff}
+.sec-kicker::after{content:"";height:1px;flex:1;max-width:210px;background:linear-gradient(90deg,rgba(124,92,252,.55),transparent)}
+.sec-head h2{font-size:clamp(29px,4vw,43px);font-weight:760;line-height:1.16;letter-spacing:-.028em;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:14.5px;line-height:1.78;max-width:660px}
+.sec-head.center p{margin-left:auto;margin-right:90px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
 
-/* 购买 */
-.buy{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.buy p{color:var(--dim);font-size:13.5px;margin:0}
-.buy .price{font-size:28px;font-weight:700;color:var(--text)}
-.buy .price small{font-size:13px;color:var(--dim);font-weight:400;margin-left:6px}
+/* ---------- 功能 ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.075);border-radius:22px;overflow:hidden;box-shadow:0 32px 90px rgba(0,0,0,.38)}
+.feature-card{position:relative;min-height:206px;padding:27px 25px 25px;background:rgba(9,9,19,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:.28s}
+.feature-card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px 190px at 0% 0%,rgba(124,92,252,.2),transparent 70%);opacity:0;transition:.3s;pointer-events:none}
+.feature-card:hover{background:rgba(16,16,31,.88)}
+.feature-card:hover::before{opacity:1}
+.f-icon{position:relative;z-index:1;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.24);color:var(--accent3);margin-bottom:18px;transition:.3s}
+.feature-card:hover .f-icon{border-color:rgba(124,92,252,.55);box-shadow:0 0 24px rgba(124,92,252,.25);transform:translateY(-2px)}
+.f-icon svg{width:22px;height:22px}
+.feature-card h3{position:relative;z-index:1;font-size:16px;font-weight:650;letter-spacing:-.012em;line-height:1.35;margin-bottom:8px}
+.feature-card p{position:relative;z-index:1;color:var(--muted);font-size:13.2px;line-height:1.78}
+.pill-new{display:inline-block;vertical-align:middle;margin-left:7px;padding:1px 7px;border-radius:99px;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#dffcf5;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.35)}
+.inline-kbd{font-family:Consolas,monospace;font-size:12px;color:#d9ceff;background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.25);border-radius:5px;padding:0 5px}
 
-/* FAQ */
-details{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin-bottom:10px}
-details summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none}
+/* ---------- 界面预览 ---------- */
+.showcase-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.88fr);gap:42px;align-items:center}
+.showcase-left{min-width:0}
+.shot-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.shot-tab{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);font-size:12.5px;cursor:pointer;transition:.2s}
+.shot-tab:hover{color:#fff;border-color:rgba(255,255,255,.2)}
+.shot-tab.active{background:rgba(124,92,252,.17);border-color:rgba(124,92,252,.55);color:#eee8ff;box-shadow:0 0 22px rgba(124,92,252,.14)}
+.showcase-frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(19,19,35,.72),rgba(7,7,15,.88));box-shadow:0 34px 90px rgba(0,0,0,.56)}
+.frame-bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim);background:rgba(255,255,255,.025)}
+.frame-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#34324a}
+.frame-bar i:nth-child(1){background:#ff5f57}.frame-bar i:nth-child(2){background:#febc2e}.frame-bar i:nth-child(3){background:#28c840}
+.frame-bar span{margin-left:8px;letter-spacing:.02em}
+.frame-body{display:flex;align-items:center;justify-content:center;min-height:390px;padding:24px;background:radial-gradient(520px 280px at 50% 20%,rgba(124,92,252,.17),transparent 72%)}
+.frame-body img{width:auto;max-width:100%;max-height:510px;border-radius:11px;box-shadow:0 18px 46px rgba(0,0,0,.55);transition:opacity .22s ease}
+.frame-body img.fading{opacity:0}
+.showcase-info h3{font-size:clamp(22px,2.5vw,29px);font-weight:720;letter-spacing:-.02em;line-height:1.28;margin-bottom:12px}
+.showcase-info>p{color:var(--muted);font-size:14.2px;line-height:1.82;margin-bottom:22px}
+.shot-points{list-style:none;display:flex;flex-direction:column;gap:12px}
+.shot-points li{position:relative;padding-left:17px;color:#d8d5ec;font-size:13.5px;line-height:1.7}
+.shot-points li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent3);box-shadow:0 0 10px rgba(183,164,255,.65)}
+.showcase-note{margin-top:24px;padding:12px 15px;border-radius:11px;border:1px dashed rgba(255,255,255,.14);color:var(--dim);font-size:12.5px;line-height:1.7}
+
+/* ---------- 更新公告 ---------- */
+.timeline{position:relative;display:flex;flex-direction:column;gap:16px;max-width:900px;margin-left:6px}
+.timeline::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,rgba(124,92,252,.65),rgba(255,255,255,.07))}
+.update-card{position:relative;margin-left:42px;padding:22px 24px;border-radius:16px;border:1px solid var(--line);background:rgba(10,10,21,.62);transition:.25s}
+.update-card::before{content:"";position:absolute;left:-35px;top:27px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(124,92,252,.17),0 0 16px rgba(124,92,252,.55)}
+.update-card.latest{border-color:rgba(124,92,252,.46);background:linear-gradient(135deg,rgba(124,92,252,.13),rgba(9,9,20,.78) 60%);box-shadow:0 22px 64px rgba(57,34,150,.2)}
+.update-card.latest::before{background:#fff;box-shadow:0 0 0 5px rgba(124,92,252,.36),0 0 22px rgba(183,164,255,.9)}
+.up-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:9px}
+.up-ver{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#e9e2ff;background:rgba(124,92,252,.2);border:1px solid rgba(124,92,252,.36);padding:2px 10px;border-radius:99px}
+.up-date{font-size:12px;color:var(--dim);letter-spacing:.02em}
+.up-new{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#06231b;background:#5eead4;padding:2px 9px;border-radius:99px}
+.update-card h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin-bottom:8px}
+.update-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.update-card li{position:relative;padding-left:16px;color:var(--muted);font-size:13.2px;line-height:1.78}
+.update-card li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:rgba(183,164,255,.85)}
+.update-card:not(.latest) h3{font-size:15.5px;color:#dcd9ef;margin-bottom:4px}
+.up-foot{margin-top:22px;color:var(--dim);font-size:12.5px}
+
+/* ---------- 付费区 ---------- */
+.buy-wrap{position:relative;border-radius:26px;padding:1px;background:linear-gradient(135deg,rgba(183,164,255,.72),rgba(124,92,252,.18) 45%,rgba(91,141,239,.55));box-shadow:0 44px 130px rgba(70,43,180,.28)}
+.buy-inner{display:grid;grid-template-columns:1.06fr .94fr;gap:38px;align-items:center;border-radius:25px;padding:clamp(24px,4vw,46px);background:linear-gradient(150deg,#0e0e1d 0%,#080813 100%)}
+.pay-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;background:rgba(124,92,252,.16);border:1px solid rgba(124,92,252,.38);color:#d7cbff;font-size:11.5px;font-weight:600;letter-spacing:.06em;margin-bottom:18px}
+.pay-badge i{width:6px;height:6px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3)}
+.buy-main h2{font-size:clamp(29px,3.8vw,42px);font-weight:760;line-height:1.18;letter-spacing:-.03em;margin-bottom:14px}
+.buy-main>p{color:var(--muted);font-size:14.3px;line-height:1.82;margin-bottom:22px;max-width:520px}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;color:#d9d6ec;font-size:13.5px;line-height:1.65}
+.checklist li::before{content:"✓";flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#d7cbff;background:rgba(124,92,252,.2);border:1px solid rgba(124,92,252,.4)}
+.price-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.price-big{font-size:clamp(44px,5.4vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.price-note{color:var(--muted);font-size:13px;letter-spacing:.04em}
+.price-sub{margin-top:8px;color:var(--dim);font-size:12px}
+.buy-panel{border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.buy-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.buy-panel h3{font-size:17px;font-weight:650}
+.hot-sale{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.03em;color:#ffe5c2;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.36)}
+.buy-panel-sub{color:var(--dim);font-size:12px;margin-bottom:12px}
+.contact-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.085);flex-wrap:wrap}
+.contact-row .label{color:var(--muted);font-size:12.5px;flex:0 0 auto}
+.contact-row .val{color:#fff;font-family:Consolas,"Microsoft YaHei",monospace;font-size:13px;word-break:break-all;flex:1 1 180px;min-width:0}
+.contact-row .val.link{color:#9fc0ff;font-family:inherit;font-size:12.5px;line-height:1.6}
+.contact-row .val.small{font-family:"Microsoft YaHei",sans-serif;font-size:12.3px;color:#c9c6df;line-height:1.65}
+.copy-btn{height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line-strong);background:rgba(255,255,255,.035);color:#d9d6ec;font-size:11.5px;cursor:pointer;transition:.2s;flex:0 0 auto}
+.copy-btn:hover{background:rgba(124,92,252,.18);border-color:rgba(124,92,252,.5);color:#fff}
+.copy-btn.copied{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:#a9f5dd}
+.buy-panel .btn{margin-top:12px}
+.buy-mini{margin-top:12px;color:var(--dim);font-size:11.5px;line-height:1.7;text-align:center}
+
+/* ---------- 下载 ---------- */
+.dl-card{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;padding:28px;border-radius:20px;border:1px solid rgba(124,92,252,.26);background:linear-gradient(135deg,rgba(20,20,42,.86),rgba(8,8,17,.9));box-shadow:0 28px 80px rgba(0,0,0,.4)}
+.dl-main{display:flex;align-items:center;gap:18px;min-width:0}
+.dl-ico{flex:0 0 auto;width:56px;height:56px;border-radius:15px;display:grid;place-items:center;background:rgba(124,92,252,.14);border:1px solid rgba(124,92,252,.32);color:#c9b8ff}
+.dl-ico svg{width:27px;height:27px}
+.dl-card h3{font-size:20px;font-weight:680;letter-spacing:-.015em;margin-bottom:4px}
+.dl-card p{color:var(--muted);font-size:13.2px;margin:0}
+.dl-card small{display:block;margin-top:6px;color:var(--dim);font-size:11.5px;line-height:1.65}
+.dl-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mirror{margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--dim);font-size:12.5px;line-height:1.8}
+.mirror a{color:#a9c5ff;border-bottom:1px dashed rgba(169,197,255,.3);transition:.2s}
+.mirror a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.5)}
+.mirror .dot{opacity:.4}
+
+/* ---------- 激活 ---------- */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.card{border:1px solid var(--line);border-radius:17px;background:rgba(10,10,21,.62);padding:24px;backdrop-filter:blur(10px)}
+.card h3{font-size:16px;font-weight:650;margin-bottom:10px}
+.card p,.card li{color:var(--muted);font-size:13.3px;line-height:1.85}
+.step-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.step-list li{display:flex;gap:10px;align-items:flex-start}
+.step-list .n{flex:0 0 auto;width:20px;height:20px;margin-top:3px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:rgba(124,92,252,.36);border:1px solid rgba(124,92,252,.45)}
+.card ul.plain{list-style:none;display:flex;flex-direction:column;gap:8px}
+.card ul.plain li{position:relative;padding-left:15px}
+.card ul.plain li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:rgba(183,164,255,.75)}
+.code{display:inline-block;background:rgba(124,92,252,.1);border:1px solid rgba(124,92,252,.24);color:#c9b8ff;border-radius:6px;padding:1px 7px;font-family:Consolas,"Microsoft YaHei",monospace;font-size:12.3px}
+.note{color:#f0b45f;font-size:12.5px;line-height:1.8;margin-top:14px;padding:11px 14px;border-radius:11px;border:1px solid rgba(240,180,95,.2);background:rgba(240,180,95,.055)}
+.verify-card{margin-top:16px}
+.verify-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.verify-grid input,.verify-grid textarea{width:100%;background:rgba(4,4,10,.65);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 13px;font:13px/1.6 "Microsoft YaHei",Consolas,monospace;resize:vertical;outline:none;transition:.2s}
+.verify-grid input:focus,.verify-grid textarea:focus{border-color:rgba(124,92,252,.7);box-shadow:0 0 0 3px rgba(124,92,252,.12)}
+.verify-grid input{grid-column:1/-1}
+.verify-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.verify-actions span{color:var(--dim);font-size:12px}
+.vres{grid-column:1/-1;font-size:13.2px;line-height:1.7;min-height:22px;word-break:break-all}
+.vres.ok{color:#7ee7c4}.vres.bad{color:#ff9090}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:900px}
+details{border:1px solid var(--line);border-radius:13px;background:rgba(10,10,21,.52);margin-bottom:10px;overflow:hidden;transition:.25s}
+details[open]{border-color:rgba(124,92,252,.32);background:rgba(12,12,26,.7)}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;font-size:14px;font-weight:600;color:#e8e5f8}
 details summary::-webkit-details-marker{display:none}
-details summary:after{content:"+";float:right;color:var(--dim)}
-details[open] summary:after{content:"–"}
-details p{color:var(--dim);font-size:13.5px;margin-top:9px;line-height:1.75}
+details summary::after{content:"+";flex:0 0 auto;color:var(--accent3);font-size:19px;font-weight:400;line-height:1;transition:.25s}
+details[open] summary::after{content:"−";transform:rotate(180deg)}
+details .faq-body{padding:0 20px 18px;color:var(--muted);font-size:13.3px;line-height:1.85}
+.faq-body code{font-family:Consolas,monospace;font-size:12.5px;color:#c9b8ff;background:rgba(124,92,252,.1);padding:1px 6px;border-radius:5px}
 
-footer{border-top:1px solid var(--line);padding:26px 0;color:#667085;font-size:12.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-kbd{font-family:Consolas,monospace;background:#0d1016;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:#c7d2e8;font-size:13px}
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,9,.72)}
+.foot{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px}
+.foot-brand .brand-mark{width:32px;height:32px;border-radius:9px}
+.foot-brand .brand-mark svg{width:19px;height:19px}
+.foot h4{font-size:14px;font-weight:650}
+.foot p{color:var(--dim);font-size:12px;line-height:1.8;margin-top:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:12.5px}
+.foot-links a:hover{color:#fff}
+.foot-note{width:100%;margin-top:6px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:11.5px}
 
-@media(max-width:860px){
-  .grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .act,.verify{grid-template-columns:1fr}
-  .hero h1{font-size:32px}
-  nav{display:none}
+/* ---------- 响应式 ---------- */
+@media(max-width:1040px){
+  .nav-links{position:fixed;top:74px;left:16px;right:16px;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:10px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(7,7,15,.97);backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 13px}
+  .nav-toggle{display:flex}
+  .nav-actions .btn-ghost{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:28px;padding-bottom:56px}
+  .hero{padding-top:132px}
+  .hero .lead{max-width:640px}
+  .hero-visual{min-height:auto;margin-top:4px}
+  .showcase-grid{grid-template-columns:1fr;gap:30px}
+  .buy-inner{grid-template-columns:1fr;gap:28px}
+  .chip1{left:2%}.chip2{right:2%}.chip3{left:0}
 }
-@media(max-width:520px){
-  .grid,.steps{grid-template-columns:1fr}
-  .dl,.buy{flex-direction:column;align-items:flex-start}
+@media(max-width:860px){
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .feature-card{min-height:196px}
+  .act-grid{grid-template-columns:1fr}
+  .verify-grid{grid-template-columns:1fr}
+  .sec-head.center p{margin-left:0;margin-right:0}
+}
+@media(max-width:620px){
+  .container{width:min(100% - 32px,1180px)}
+  .section{padding:72px 0}
+  .nav{height:66px}
+  .nav-links{top:66px}
+  .brand-name small{display:none}
+  .ver-chip{display:none}
+  .hero{padding-top:112px}
+  .hero h1{font-size:clamp(35px,10.5vw,48px)}
+  .hero h1 .br-mobile{display:inline}
+  .hero .lead{font-size:14.8px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:16px 0}
+  .hero-stats>div{padding-right:14px;margin-right:14px}
+  .hero-stats>div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
+  .hero-stats>div:nth-child(1),.hero-stats>div:nth-child(2){padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .shot-frame{width:min(330px,86vw);transform:none}
+  .hero-visual:hover .shot-frame{transform:none}
+  .float-chip{font-size:10.5px;padding:7px 10px;border-radius:10px}
+  .float-chip b{font-size:13px}
+  .chip1{top:4%;left:-2%;}.chip2{bottom:6%;right:-2%}.chip3{top:52%;left:-4%}
+  .shot-frame{width:min(300px,80vw)}
+  .feature-grid{grid-template-columns:1fr}
+  .feature-card{min-height:0;padding:23px 21px}
+  .frame-body{min-height:300px;padding:14px}
+  .frame-body img{max-height:410px}
+  .dl-card{padding:22px;align-items:flex-start}
+  .dl-main{align-items:flex-start;gap:13px}
+  .dl-ico{width:46px;height:46px;border-radius:12px}
+  .dl-ico svg{width:22px;height:22px}
+  .dl-card h3{font-size:17px}
+  .buy-panel{padding:19px}
+  .contact-row{align-items:flex-start}
+  .contact-row .copy-btn{margin-left:auto}
+  .timeline{margin-left:0}
+  .update-card{margin-left:30px;padding:18px 17px}
+  .update-card::before{left:-29px}
+  .up-new{margin-left:0}
+  .card{padding:19px}
+  .foot{padding:0 2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .ticker-track{animation:none}
+  .orb{animation:none}
+  .btn,.shot-frame,.feature-card,.f-icon{transition:none}
 }
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 
-<header>
-  <div class="wrap">
-    <div class="logo"><i>手</i>键鼠转手柄</div>
-    <nav>
+<header id="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="键鼠转手柄 首页">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+      <span class="brand-name">键鼠转手柄<small>KEYMOUSE → GAMEPAD</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
       <a href="#features">功能</a>
-      <a href="#how">上手</a>
-      <a href="#activate">激活</a>
+      <a href="#showcase">界面</a>
+      <a href="#updates">更新公告</a>
       <a href="#download">下载</a>
+      <a href="#buy">购买</a>
+      <a href="#activate">激活</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-blue btn-sm" href="#download">立即下载</a>
+    <div class="nav-actions">
+      <span class="ver-chip">v2.3</span>
+      <a class="btn btn-ghost btn-sm" href="#download">下载</a>
+      <a class="btn btn-primary btn-sm" href="#buy">购买 <span data-price>¥9.99</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <div class="tag">THE FINALS 国服 · 虚拟手柄 v2.2</div>
-    <h1>让键鼠变成一只<br><span>虚拟 Xbox 手柄</span></h1>
-    <p class="sub">不用买转换器硬件。程序把鼠标和键盘实时映射成一只虚拟 Xbox 360 手柄，游戏识别为手柄，自带的辅助瞄准和转向平滑跟着生效。只发输入信号，不碰游戏内存。</p>
-    <div class="cta">
-      <a class="btn btn-blue" href="#download">下载 Windows 版</a>
-      <a class="btn btn-ghost" href="#how">先看怎么用</a>
+<main>
+  <!-- ===== 首屏 ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="badge"><i></i> v2.3 已发布 · 键盘改键 + 内置宏</div>
+        <h1>让键鼠，<br>成为你的<br class="br-mobile"> <span class="grad">虚拟手柄。</span></h1>
+        <p class="lead">不买转换器硬件。程序把鼠标和键盘实时映射成一只虚拟 Xbox 360 手柄，游戏原生识别，辅助瞄准与转向平滑跟着生效。只发输入信号，不碰游戏内存。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">立即下载 v2.3
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#updates">查看更新内容 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><b data-price>¥9.99</b><span>永久买断</span></div>
+          <div><b>354</b><span>已售份数</span></div>
+          <div><b>13 键</b><span>键盘自定义</span></div>
+          <div><b>0 硬件</b><span>纯软件虚拟手柄</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="shot-glow" aria-hidden="true"></div>
+        <div class="shot-frame">
+          <div class="shot-bar"><i></i><i></i><i></i><span>键鼠转手柄 — 终极角逐 · v2.3</span></div>
+          <img src="img/main.png" width="606" height="767" alt="键鼠转手柄 v2.3 主界面">
+        </div>
+        <div class="float-chip chip1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z"/></svg>
+          付费版 · 全部功能
+        </div>
+        <div class="float-chip chip2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg>
+          键盘改键 · 内置宏
+        </div>
+        <div class="float-chip chip3">已售 <b>354</b> 份</div>
+      </div>
     </div>
-    <div class="meta">
-      <span><b>Windows 10 / 11</b> 64 位</span>
-      <span><b>无需硬件</b> · 虚拟手柄驱动</span>
-      <span><b>一机一码</b> · 永久授权</span>
-      <span><b>全程中文界面</b></span>
-      <span><b>已售 354 份</b></span>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>虚拟 Xbox 360 手柄</span><span>60–500 Hz 输出</span><span>13 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>鼠标界面识别</span><span>一机一码授权</span>
+        <span>虚拟 Xbox 360 手柄</span><span>60–500 Hz 输出</span><span>13 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>鼠标界面识别</span><span>一机一码授权</span>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<section id="features">
-  <div class="wrap">
-    <h2>功能</h2>
-    <p class="lead">专门为「键鼠打手柄局」做的转换器：手感可调、不抢鼠标、不冲突。</p>
-    <div class="grid">
-      <div class="card">
-        <div class="ico">◎</div>
-        <h3>虚拟手柄，原生识别</h3>
-        <p>基于 ViGEmBus 的虚拟 Xbox 360 控制器，游戏里直接显示为手柄，不用装任何硬件。</p>
+  <!-- ===== 功能 ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">01</span> / FEATURES</div>
+        <h2>专为「键鼠打手柄局」而生</h2>
+        <p>从灵敏度到手感，从按键到宏，一套顺手就够。全部功能都包含在 ¥9.99 永久授权里。</p>
       </div>
-      <div class="card">
-        <div class="ico">↗</div>
-        <h3>鼠标转右摇杆</h3>
-        <p>鼠标移动换算成右摇杆推量，支持平滑、曲线、死区，甩枪和跟枪都能调。</p>
-      </div>
-      <div class="card">
-        <div class="ico">⌖</div>
-        <h3>开镜灵敏度</h3>
-        <p>右键开镜自动切到单独的灵敏度倍率，平时转身快、开镜跟得稳。</p>
-      </div>
-      <div class="card">
-        <div class="ico">⇅</div>
-        <h3>输出频率可调</h3>
-        <p>60–500 Hz 可调，手感更跟手；默认 125 Hz，低配机器也稳。</p>
-      </div>
-      <div class="card">
-        <div class="ico">✓</div>
-        <h3>不抢鼠标、不冲突</h3>
-        <p>「屏蔽物理鼠标」与「键盘也映射」默认关闭，鼠标照常移动、键盘照常用。</p>
-      </div>
-      <div class="card">
-        <div class="ico">⏻</div>
-        <h3>只对游戏生效</h3>
-        <p>自动检测游戏前台，切到桌面立即停止输出；<kbd>F8</kbd> 随时开关，<kbd>F9</kbd> 退出。</p>
-      </div>
-      <div class="card">
-        <div class="ico">↺</div>
-        <h3>一键恢复默认</h3>
-        <p>调乱了点一下回到出厂手感；所有设置自动保存，下次打开直接沿用。</p>
-      </div>
-      <div class="card">
-        <div class="ico">▣</div>
-        <h3>托盘后台运行</h3>
-        <p>最小化自动收进托盘，不占任务栏；双击托盘点回窗口即可继续调。</p>
-      </div>
-      <div class="card">
-        <div class="ico">⌂</div>
-        <h3>一机一码授权</h3>
-        <p>每台电脑对应一个机器码，授权码离线校验，改码、换机、过期都过不了。</p>
-      </div>
-      <div class="card">
-        <div class="ico">⚙</div>
-        <h3>高级设置 · 手感预设</h3>
-        <p>内置「均衡 / 近战 / 狙击」三套预设，可一键切换，也能保存自己的手感。</p>
-      </div>
-      <div class="card">
-        <div class="ico">◎</div>
-        <h3>开镜分档 · 压枪补偿</h3>
-        <p>低倍 / 中倍 / 高倍三档开镜灵敏度，可用快捷键切换；开火时自动下压对抗后坐力。</p>
-      </div>
-      <div class="card">
-        <div class="ico">✦</div>
-        <h3>调参向导 · 曲线预览</h3>
-        <p>三步问答自动调好转向、开镜和曲线；实时看到曲线形状，热键也能自定义。</p>
+      <div class="feature-grid reveal">
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></div>
+          <h3>虚拟 Xbox 360 手柄</h3>
+          <p>基于 ViGEmBus 驱动，游戏原生识别为手柄；不需要买任何转换器硬件，开程序就能用。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 2.5v6M7 11h10"/></svg></div>
+          <h3>鼠标 → 右摇杆</h3>
+          <p>移动换算成右摇杆推量，平滑方向、响应曲线、开镜倍率都能独立调，甩枪和跟枪各有手感。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><path d="M12 2v4.2M12 17.8V22M2 12h4.2M17.8 12H22"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+          <h3>开镜三档灵敏度</h3>
+          <p>低倍 / 中倍 / 高倍三档独立倍率，<span class="inline-kbd">F7</span>（可改键）循环切换，贴脸和远点各有手感。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V11M9 18V6M14 18V13M19 18V9"/><path d="M3 21h18"/></svg></div>
+          <h3>压枪补偿</h3>
+          <p>开火时自动下压对抗后坐力，0–100 强度可调；不开火不干扰，腰射和开镜都能用。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5.5" width="20" height="13" rx="3"/><path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 13.5h.01M18 13.5h.01M9.5 13.5h5"/></svg></div>
+          <h3>键盘改键 · 13 个动作 <span class="pill-new">NEW</span></h3>
+          <p>前移、A/B/X/Y、肩键、Start、Back 等 13 个动作自由绑定；撞键自动互换，保存后重启不丢。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M7.5 9.2l3.8 2.8-3.8 2.8z"/><path d="M13.5 9.5h3.5v5h-3.5z"/></svg></div>
+          <h3>内置宏 · 按住或单次播放 <span class="pill-new">NEW</span></h3>
+          <p>录 3 / 5 / 10 / 15 秒的鼠标键盘操作；按住循环或按一下播一次，触发键默认 <span class="inline-kbd">F6</span>，可改。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2.2-5.5 4 12 2.4-6.5H21"/></svg></div>
+          <h3>60–500 Hz 输出频率</h3>
+          <p>默认 125 Hz，低配也稳；追求更跟手可上调到 250 Hz 或更高，按你的电脑和网络环境来。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5l14 7.2-6.3 1.5-1.7 6.2z"/><path d="M14 14l4.5 4.5"/></svg></div>
+          <h3>鼠标界面识别</h3>
+          <p>检测到游戏光标（菜单、背包）时自动暂停映射，光标隐藏后恢复，告别鼠标 UI 与手柄 UI 来回闪。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 3v5.8c0 4.7-3.3 7.8-8 9.1-4.7-1.3-8-4.4-8-9.1V5.8z"/><path d="M8.3 11.8l2.5 2.5 4.9-5.2"/></svg></div>
+          <h3>只对游戏生效 · 托盘运行</h3>
+          <p>切到桌面立刻停止输出；<span class="inline-kbd">F8</span> 暂停 / <span class="inline-kbd">F9</span> 退出，最小化自动进托盘，不占任务栏。一机一码离线授权。</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="how">
-  <div class="wrap">
-    <h2>四步上手</h2>
-    <p class="lead">装好驱动以后，每次玩只需要开游戏、开程序。</p>
-    <div class="steps">
-      <div class="step">
-        <h4>装驱动</h4>
-        <p>解压，右键程序 → 以管理员身份运行，按提示装一次 ViGEmBus；包内也带离线安装包。</p>
+  <!-- ===== 界面预览 ===== -->
+  <section class="section alt" id="showcase">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">02</span> / SHOWCASE</div>
+        <h2>四个窗口，把该调的都调好</h2>
+        <p>主界面调手感，高级设置拉细节，键盘改键和内置宏按你的习惯来。点下面的标签切换真实界面截图。</p>
       </div>
-      <div class="step">
-        <h4>激活</h4>
-        <p>首次启动会显示机器码，复制发给卖家换授权码，粘贴后点「激活」。</p>
-      </div>
-      <div class="step">
-        <h4>游戏里切输入</h4>
-        <p>打开 THE FINALS 国服，把输入设备 / 瞄准输入改成「手柄 / 控制器」，再切回游戏。</p>
-      </div>
-      <div class="step">
-        <h4>照着感觉调</h4>
-        <p>转向速度、开镜灵敏度、曲线、输出频率四个滑块，调到顺手为止，自动保存。</p>
+      <div class="showcase-grid reveal">
+        <div class="showcase-left">
+          <div class="shot-tabs" id="shotTabs" role="tablist" aria-label="界面截图切换">
+            <button class="shot-tab active" type="button" role="tab" aria-selected="true" data-shot="main">主界面</button>
+            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="adv">高级设置</button>
+            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="keymap">键盘改键 <span class="pill-new">NEW</span></button>
+            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="macro">内置宏 <span class="pill-new">NEW</span></button>
+          </div>
+          <div class="showcase-frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span id="shotName">主界面</span></div>
+            <div class="frame-body"><img id="shotImg" src="img/main.png" width="606" height="767" alt="键鼠转手柄 主界面截图"></div>
+          </div>
+        </div>
+        <div class="showcase-info">
+          <h3 id="shotTitle">主界面，一屏调好所有手感</h3>
+          <p id="shotDesc">常用参数全部放在主界面：转向速度、开镜灵敏度、曲线、输出频率、平滑、键盘映射、窗口置顶、鼠标 DPI 和采集模式。</p>
+          <ul class="shot-points" id="shotPoints"></ul>
+          <div class="showcase-note">截图均来自 v2.3 实际运行界面，不含演示占位图。</div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="activate">
-  <div class="wrap">
-    <h2>一机一码激活</h2>
-    <p class="lead">授权码离线校验，不联网也能激活；只在激活时跟卖家交换一次。</p>
-    <div class="act">
-      <div class="card">
-        <h3>买家这边</h3>
-        <p>① 打开程序 → 弹出激活窗口，显示「本机机器码」<br>
-           ② 点「复制机器码」，发给卖家<br>
-           ③ 卖家发来一串 <span class="code">JG1.</span> 开头的授权码<br>
-           ④ 粘贴进程序，点「激活」，下次直接进主界面</p>
+  <!-- ===== 更新公告 ===== -->
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">03</span> / CHANGELOG</div>
+        <h2>更新公告</h2>
+        <p>每次更新都会记录在这里。买断制含后续更新，下载最新版即可。</p>
       </div>
-      <div class="card">
-        <h3>说明</h3>
-        <p>· 授权码只对这一台电脑有效，重装系统或换硬件后机器码会变，需重新获取<br>
-           · 可以给授权设置到期日，也可以设成永久<br>
-           · 授权文件存在 <span class="code">%APPDATA%\键鼠转手柄.lic</span></p>
+      <div class="timeline">
+        <article class="update-card latest reveal">
+          <div class="up-head">
+            <span class="up-ver">v2.3</span>
+            <span class="up-date">2026-12-20</span>
+            <span class="up-new">当前版本</span>
+          </div>
+          <h3>键盘改键 + 内置宏 + 配置记忆修复</h3>
+          <ul>
+            <li>新增「键盘改键」窗口：13 个手柄动作自由绑定，重复键自动互换，配置随改随存。</li>
+            <li>新增「内置宏」窗口：3 / 5 / 10 / 15 秒录制、按住循环或按一下播一次，触发键（默认 F6）可改，宏内容自动保存。</li>
+            <li>修复配置记忆：主界面滑块 / 开关、DPI、采集模式、高级设置、键盘改键、宏设置与宏内容全部自动保存，重启后恢复。</li>
+            <li>优化主界面按钮布局：暂停（F8）/ 内置宏（F6）/ 退出（F9）与提示文案重新排布。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.2</span><span class="up-date">2026-12</span></div>
+          <h3>鼠标界面识别与保存优化</h3>
+          <ul>
+            <li>新增「鼠标界面」自动暂停：光标出现时暂停映射，光标隐藏后恢复，减少鼠标 UI 与手柄 UI 来回闪。</li>
+            <li>修复部分设置重进后未保留的问题，保存更可靠。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.1</span><span class="up-date">2026-12</span></div>
+          <h3>高级设置上线</h3>
+          <ul>
+            <li>新增手感预设、开镜分档、压枪补偿、曲线预览、调参向导与自定义热键。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.0</span><span class="up-date">2026-12</span></div>
+          <h3>界面改版与一机一码</h3>
+          <ul>
+            <li>界面与交互全面改版；新增一机一码离线授权；安装包内置 ViGEmBus 驱动离线安装包。</li>
+          </ul>
+        </article>
+      </div>
+      <p class="up-foot">版本号会在程序副标题和官网同步更新；旧版本下载会替换为最新版本。</p>
+    </div>
+  </section>
+
+  <!-- ===== 付费购买 ===== -->
+  <section class="section alt" id="buy">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">04</span> / PRICING</div>
+        <h2>付费版 · 一次买断</h2>
+        <p>全部功能与后续更新，都包含在这一次付款里。</p>
+      </div>
+      <div class="buy-wrap reveal">
+        <div class="buy-inner">
+          <div class="buy-main">
+            <div class="pay-badge"><i></i> 付费版 · 全部功能</div>
+            <h2>一次买断，<br>永久使用。</h2>
+            <p><span data-price>¥9.99</span> 解锁全部功能与后续更新：虚拟手柄、开镜分档、压枪补偿、键盘改键、内置宏。没有订阅，没有二次收费。</p>
+            <ul class="checklist">
+              <li>永久授权 · 一机一码，离线激活</li>
+              <li>包含 v2.3 全部功能与后续版本更新</li>
+              <li>已售 354 份，持续维护与更新公告</li>
+              <li>微信 / QQ / 闲鱼均可下单，发机器码即出码</li>
+            </ul>
+            <div class="price-line">
+              <span class="price-big" data-price>¥9.99</span>
+              <span class="price-note">永久授权 · 一机一码</span>
+            </div>
+            <div class="price-sub">一次付费，后续版本更新不再收费。</div>
+          </div>
+          <div class="buy-panel">
+            <div class="buy-panel-head">
+              <h3>选择购买方式</h3>
+              <span class="hot-sale">已售 354 份</span>
+            </div>
+            <p class="buy-panel-sub">复制微信号 / QQ，或直接去闲鱼下单。</p>
+            <div class="contact-row">
+              <span class="label">微信</span>
+              <span class="val" id="wxTxt">xsz15661171114</span>
+              <button class="copy-btn" type="button" data-copy="xsz15661171114">复制</button>
+            </div>
+            <div class="contact-row">
+              <span class="label">QQ</span>
+              <span class="val" id="qqTxt">3058724605</span>
+              <button class="copy-btn" type="button" data-copy="3058724605">复制</button>
+            </div>
+            <div class="contact-row">
+              <span class="label">闲鱼口令</span>
+              <span class="val small" id="xianyuCmd">【闲鱼】https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC CZ356 「这是我的闲鱼号，快来看看吧～」</span>
+              <button class="copy-btn" type="button" data-copy="【闲鱼】https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC CZ356 「这是我的闲鱼号，快来看看吧～」">复制</button>
+            </div>
+            <div class="contact-row" style="border-bottom:0">
+              <span class="label">闲鱼链接</span>
+              <a class="val link" href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener">https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC</a>
+            </div>
+            <a class="btn btn-primary btn-wide" id="buyBtn" href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener">去闲鱼下单</a>
+            <a class="btn btn-ghost btn-wide" href="#activate">查看激活步骤</a>
+            <p class="buy-mini">拍下后把机器码发卖家 → 收到 JG1. 授权码 → 粘贴激活 · 永久有效</p>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="note">提示：别把授权码发给别人，别人机器上激活不了；自己的授权码也别乱贴到公共场所。</p>
+  </section>
 
-    <div class="card" style="margin-top:22px">
-      <h3>授权查询（也可用来验证手上的码）</h3>
-      <p style="margin-bottom:12px">填机器码和授权码，浏览器本地校验签名，不上传任何内容。</p>
-      <div class="verify">
-        <input id="vMc" placeholder="机器码，例如 A7C2-C6F8-0A9B-2198-F2A1">
-        <textarea id="vCode" rows="2" placeholder="授权码（JG1. 开头，可整段粘贴）"></textarea>
-        <div class="row"><button class="btn btn-blue btn-sm" id="vBtn">查询</button><span style="color:var(--dim);font-size:13px">离线校验 · 不联网</span></div>
-        <div class="vres" id="vRes"></div>
+  <!-- ===== 下载 ===== -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">05</span> / DOWNLOAD</div>
+        <h2>下载 v2.3 完整包</h2>
+        <p>完整包包含主程序、虚拟手柄驱动安装包和使用说明，解压即用。</p>
+      </div>
+      <div class="dl-card reveal">
+        <div class="dl-main">
+          <div class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg></div>
+          <div>
+            <h3>键鼠转手柄 v2.3 · Windows 64 位</h3>
+            <p>约 4.2 MB · 含 ViGEmBus 驱动安装包 · 解压即用</p>
+            <small>系统要求：Windows 10 / 11 64 位 · 需要管理员权限 · 杀毒软件可能误报，加信任即可</small>
+          </div>
+        </div>
+        <div class="dl-btns">
+          <a class="btn btn-primary" href="keymousetopad-v2.3.zip" download>下载压缩包</a>
+          <a class="btn btn-ghost" href="guide.txt" target="_blank" rel="noopener">使用说明</a>
+        </div>
+      </div>
+      <div class="mirror reveal">
+        <span>GitHub 打不开？走国内加速：</span>
+        <a href="https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.3.zip" target="_blank" rel="noopener">国内下载 ①</a>
+        <span class="dot">·</span>
+        <a href="https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.3.zip" target="_blank" rel="noopener">国内下载 ②</a>
+        <span class="dot">·</span>
+        <a href="https://gh-proxy.com/https://raw.githubusercontent.com/xing-fff/keymousetopad/main/guide.txt" target="_blank" rel="noopener">说明书加速打开</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="download">
-  <div class="wrap">
-    <h2>下载</h2>
-    <p class="lead">完整包：主程序 + 虚拟手柄驱动安装包 + 使用说明。</p>
-    <div class="dl">
-      <div>
-        <h3>键鼠转手柄 v2.2 · Windows 64 位</h3>
-        <p>约 4 MB · 含 ViGEmBus 驱动安装包 · 解压即用</p>
-        <small>系统要求：Windows 10 / 11 64 位 · 需要管理员权限 · 杀毒软件可能误报，加信任即可</small>
+  <!-- ===== 激活 ===== -->
+  <section class="section alt" id="activate">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">06</span> / ACTIVATION</div>
+        <h2>一机一码激活</h2>
+        <p>授权码离线校验，不联网也能激活；只在激活时跟卖家交换一次。</p>
       </div>
-      <div class="btns">
-        <a class="p" href="keymousetopad-v2.2.zip" download>下载压缩包</a>
-        <a class="s" href="guide.txt" target="_blank" rel="noopener">查看使用说明</a>
+      <div class="act-grid reveal">
+        <div class="card">
+          <h3>买家这边</h3>
+          <ul class="step-list">
+            <li><span class="n">1</span><span>打开程序 → 弹出激活窗口，显示「本机机器码」</span></li>
+            <li><span class="n">2</span><span>点「复制机器码」，发给卖家（微信 / QQ / 闲鱼）</span></li>
+            <li><span class="n">3</span><span>卖家发来一串 <span class="code">JG1.</span> 开头的授权码</span></li>
+            <li><span class="n">4</span><span>粘贴进程序，点「激活」，下次直接进主界面</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>说明</h3>
+          <ul class="plain">
+            <li>授权码只对这一台电脑有效，重装系统或换硬件后机器码会变，需重新获取。</li>
+            <li>可以给授权设置到期日，也可以设成永久；本店默认永久。</li>
+            <li>授权文件存在 <span class="code">%APPDATA%\键鼠转手柄.lic</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card verify-card reveal">
+        <h3>授权查询（也可用来验证手上的码）</h3>
+        <p>填机器码和授权码，浏览器本地校验签名，不上传任何内容。</p>
+        <div class="verify-grid">
+          <input id="vMc" placeholder="机器码，例如 A7C2-C6F8-0A9B-2198-F2A1" autocomplete="off">
+          <textarea id="vCode" rows="2" placeholder="授权码（JG1. 开头，可整段粘贴）" autocomplete="off"></textarea>
+          <div class="verify-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="vBtn">查询</button>
+            <span>离线校验 · 不联网</span>
+          </div>
+          <div class="vres" id="vRes" role="status"></div>
+        </div>
+      </div>
+      <p class="note">提示：别把授权码发给别人，别人机器上激活不了；自己的授权码也别乱贴到公共场所。</p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-kicker"><span class="num">07</span> / FAQ</div>
+        <h2>常见问题</h2>
+        <p>还有别的问题，直接加微信或 QQ 问就行。</p>
+      </div>
+      <div class="faq-list reveal">
+        <details open>
+          <summary>会不会影响游戏公平 / 会不会被封号？</summary>
+          <div class="faq-body">程序只把键鼠信号转换成虚拟手柄输入，不读游戏内存、不注入、不改游戏文件。它和硬件转换器（XIM、Cronus 等）是同一类东西：游戏看到的就是一只普通 Xbox 手柄。不过手柄辅助瞄准在各游戏里都属于灰色地带，用不用自己决定。</div>
+        </details>
+        <details>
+          <summary>鼠标界面和手柄界面还是会来回闪怎么办？</summary>
+          <div class="faq-body">v2.2 起已加入「鼠标界面识别」：光标出现时暂停手柄映射，光标隐藏后自动恢复。到「高级设置 → 鼠标界面」确认「光标出现时暂停映射（推荐开启）」处于打开状态；如果之前勾过「屏蔽物理鼠标」或「窗口置顶」，也可以先关掉试试。</div>
+        </details>
+        <details>
+          <summary>键盘改键和内置宏怎么用？</summary>
+          <div class="faq-body">主界面点「键盘改键…」可以改 13 个手柄动作，重复键会自动互换；改键要主界面开「键盘也映射」才生效。点「内置宏（F6）…」可以录制 3 / 5 / 10 / 15 秒的鼠标键盘操作，支持按住循环和按一下播一次，触发键默认 F6 也能改。键位和宏内容都会自动保存，重启不丢。</div>
+        </details>
+        <details>
+          <summary>为什么之前改过的设置重进就没了？</summary>
+          <div class="faq-body">v2.3 已修复配置记忆：主界面滑块 / 开关、鼠标 DPI、采集模式、高级设置、键盘改键、宏配置与宏内容都会在每次改动后自动保存，重开程序直接沿用。如果你还有旧版遗留问题，下载 v2.3 完整包覆盖主程序即可（不要拆走 <code>Nefarius.ViGEm.Client.dll</code>）。</div>
+        </details>
+        <details>
+          <summary>游戏里没反应？</summary>
+          <div class="faq-body">按顺序检查：① 游戏设置里的输入设备是否切到了「手柄 / 控制器」；② 程序左上角「游戏」是否显示运行中；③ 按 F8 看是不是被暂停了；④ 确认虚拟手柄驱动 ViGEmBus 已安装；⑤ 改键没生效时确认「键盘也映射」已打开，宏不触发时确认游戏在前台。</div>
+        </details>
+        <details>
+          <summary>换了电脑 / 重装系统还能用吗？</summary>
+          <div class="faq-body">机器码会变，需要找卖家重新要一个对应新机器码的授权码。旧的授权码在别的机器上校验不过。</div>
+        </details>
+        <details>
+          <summary>为什么显示「授权码不属于本机」？</summary>
+          <div class="faq-body">这个码是对另一台电脑签发的，或者你复制的时候漏了开头/结尾。重新复制整段授权码；确认机器码没变。</div>
+        </details>
+        <details>
+          <summary>提示「系统时间异常」？</summary>
+          <div class="faq-body">程序会记录上次运行日期来防时间倒拨。把 Windows 时间同步成正确时间后再打开即可。</div>
+        </details>
       </div>
     </div>
-    <p class="lead" style="margin-top:14px">GitHub 打不开？点这里走国内加速：<a href="https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.2.zip" target="_blank" rel="noopener" style="color:#9dbcff">国内下载 ①</a> · <a href="https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.2.zip" target="_blank" rel="noopener" style="color:#9dbcff">国内下载 ②</a> · <a href="https://gh-proxy.com/https://raw.githubusercontent.com/xing-fff/keymousetopad/main/guide.txt" target="_blank" rel="noopener" style="color:#9dbcff">说明书加速打开</a></p>
-  </div>
-</section>
-
-<section id="buy">
-  <div class="wrap">
-    <h2>购买 / 获取授权</h2>
-    <p class="lead">主要在闲鱼售卖，也可以直接加微信或 QQ。把机器码发过来，拿到授权码就能激活。</p>
-    <div class="buy">
-      <div>
-        <p>永久授权 · 一机一码 · 含后续更新 · <span style="color:#9dbcff">已售 354 份</span></p>
-        <div class="price" id="priceTxt"></div>
-        <p style="margin-top:10px">微信：<span class="code" id="wxTxt">xsz15661171114</span> <button class="btn btn-ghost btn-sm" data-copy="xsz15661171114" style="margin-left:4px">复制</button></p>
-        <p style="margin-top:6px">QQ：<span class="code" id="qqTxt">3058724605</span> <button class="btn btn-ghost btn-sm" data-copy="3058724605" style="margin-left:4px">复制</button></p>
-        <p style="margin-top:6px">闲鱼口令：<span class="code">【闲鱼】https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC CZ356 「这是我的闲鱼号，快来看看吧～」</span></p>
-        <p style="margin-top:6px">闲鱼链接：<a href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener" style="color:#9dbcff">https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC</a></p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <a class="btn btn-blue" id="buyBtn" href="https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC" target="_blank" rel="noopener">去闲鱼下单</a>
-        <a class="btn btn-ghost" href="#activate">查看激活步骤</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <h2>常见问题</h2>
-    <details open>
-      <summary>会不会影响游戏公平 / 会不会被封号？</summary>
-      <p>程序只把键鼠信号转换成虚拟手柄输入，不读游戏内存、不注入、不改游戏文件。它和硬件转换器（XIM、Cronus 等）是同一类东西：游戏看到的就是一只普通 Xbox 手柄。不过手柄辅助瞄准在各游戏里都属于灰色地带，用不用自己决定。</p>
-    </details>
-    <details>
-      <summary>为什么鼠标会乱闪 / 抢鼠标？</summary>
-      <p>新版本里「屏蔽物理鼠标」和「键盘也映射到手柄」默认都是关的。如果你之前手动勾上过，把它们取消再试；另外「窗口置顶」在某些全屏游戏里会闪，也可以关掉。</p>
-    </details>
-    <details>
-      <summary>游戏里没反应？</summary>
-      <p>按顺序检查：① 游戏设置里的输入设备是否切到了「手柄 / 控制器」；② 程序左上角「游戏」是否显示运行中；③ 按 <kbd>F8</kbd> 看是不是被暂停了；④ 确认虚拟手柄驱动 ViGEmBus 已安装。</p>
-    </details>
-    <details>
-      <summary>换了电脑 / 重装系统还能用吗？</summary>
-      <p>机器码会变，需要找卖家重新要一个对应新机器码的授权码。旧的授权码在别的机器上校验不过。</p>
-    </details>
-    <details>
-      <summary>为什么显示「授权码不属于本机」？</summary>
-      <p>这个码是对另一台电脑签发的，或者你复制的时候漏了开头/结尾。重新复制整段授权码；确认机器码没变。</p>
-    </details>
-    <details>
-      <summary>提示「系统时间异常」？</summary>
-      <p>程序会记录上次运行日期来防时间倒拨。把 Windows 时间同步成正确时间后再打开即可。</p>
-    </details>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <span>键鼠转手柄 · THE FINALS 国服</span>
-    <span>本工具仅用于个人娱乐，请遵守所在游戏的用户协议。</span>
+  <div class="container foot">
+    <div>
+      <div class="foot-brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        <div><h4>键鼠转手柄</h4><p>THE FINALS 国服 · 虚拟手柄 v2.3</p></div>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#features">功能</a>
+      <a href="#updates">更新公告</a>
+      <a href="#download">下载</a>
+      <a href="#buy">购买</a>
+      <a href="#activate">激活</a>
+      <a href="guide.txt" target="_blank" rel="noopener">使用说明</a>
+      <a href="https://github.com/xing-fff/keymousetopad" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 键鼠转手柄 · 永久授权 · 一机一码</span>
+      <span>本工具仅用于个人娱乐，请遵守所在游戏的用户协议。</span>
+    </div>
   </div>
 </footer>
 
 <script>
 /* ===== 卖家信息：改这里就行 ===== */
 const CONFIG = {
-  price: "¥ 9.99",
+  price: "¥9.99",
   wechat: "xsz15661171114",
   qq: "3058724605",
   buyUrl: "https://m.tb.cn/h.jD8Sony?tk=Pi736ncANwC"
@@ -368,17 +786,59 @@ const CONFIG = {
 const PUB_X = "HEuMmYkZESYtAKYoUB4jFJJYZ8IltEkQzRjC04Q4ZD4=";
 const PUB_Y = "hWFfaJfYICEt987DwUn1Jrnb9pQNt/nFKPQBAbzkyBg=";
 
+/* ===== 顶栏 / 菜单 ===== */
 (function(){
-  document.getElementById("priceTxt").innerHTML = CONFIG.price + '<small>永久 · 一机一码</small>';
-  var b = document.getElementById("buyBtn");
-  if (CONFIG.buyUrl && CONFIG.buyUrl !== "#") b.href = CONFIG.buyUrl;
+  var header = document.getElementById('topbar');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 12); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  var closeMenu = function(){ navLinks.classList.remove('open'); navToggle.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); };
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function(e){
+    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !navToggle.contains(e.target)) closeMenu();
+  });
+})();
+
+/* ===== 滚动出现 ===== */
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){ io.observe(el); });
+})();
+
+/* ===== 价格与联系方式 ===== */
+(function(){
+  document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = CONFIG.price; });
+  var wx = document.getElementById('wxTxt'); if (wx && CONFIG.wechat) wx.textContent = CONFIG.wechat;
+  var qq = document.getElementById('qqTxt'); if (qq && CONFIG.qq) qq.textContent = CONFIG.qq;
+  var b = document.getElementById('buyBtn');
+  if (b && CONFIG.buyUrl && CONFIG.buyUrl !== '#') b.href = CONFIG.buyUrl;
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var text = btn.getAttribute('data-copy');
-      var done = function(){ var t = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = t; }, 1200); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){}); }
-      else {
-        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); done(); } catch(e){}
         document.body.removeChild(ta);
       }
@@ -386,6 +846,89 @@ const PUB_Y = "hWFfaJfYICEt987DwUn1Jrnb9pQNt/nFKPQBAbzkyBg=";
   });
 })();
 
+/* ===== 界面预览切换 ===== */
+(function(){
+  var SHOTS = {
+    main: {
+      name: '主界面',
+      img: 'img/main.png', w: 606, h: 767,
+      alt: '键鼠转手柄 主界面截图',
+      title: '主界面，一屏调好所有手感',
+      desc: '常用参数全部放在主界面：转向速度、开镜灵敏度、曲线、输出频率、平滑、键盘映射、窗口置顶、鼠标 DPI 和采集模式。',
+      points: [
+        '转向 / 开镜 / 曲线 / 频率 4 个滑块 + DPI 与采集方式',
+        '底部三大按钮：暂停（F8）· 内置宏（F6）· 退出（F9）',
+        '所有改动自动保存，重进游戏直接沿用'
+      ]
+    },
+    adv: {
+      name: '高级设置',
+      img: 'img/adv.png', w: 566, h: 811,
+      alt: '键鼠转手柄 高级设置窗口截图',
+      title: '高级设置，把细节拉满',
+      desc: '手感预设、开镜分档、压枪补偿、曲线预览、调参向导和自定义热键都集中在一个窗口。',
+      points: [
+        '均衡 / 近战 / 狙击 三套预设，也能保存自己的手感',
+        '低 / 中 / 高倍三档开镜灵敏度，F7 切换（可改键）',
+        '曲线预览 + 三步调参向导，不用自己猜参数'
+      ]
+    },
+    keymap: {
+      name: '键盘改键',
+      img: 'img/keymap.png', w: 526, h: 651,
+      alt: '键鼠转手柄 键盘改键窗口截图',
+      title: '键盘改键，按你的习惯来',
+      desc: '13 个手柄动作都能改成顺手的键盘键；按到重复键时会自动与原动作互换，不会互相抢键。',
+      points: [
+        '13 个动作：移动、A/B/X/Y、肩键、摇杆按下、Start/Back',
+        '点击右侧按钮再按新键即可绑定，Esc 取消',
+        '改键立即保存到配置，重启后仍然生效'
+      ]
+    },
+    macro: {
+      name: '内置宏',
+      img: 'img/macro.png', w: 650, h: 499,
+      alt: '键鼠转手柄 内置宏窗口截图',
+      title: '内置宏，录一遍就能用',
+      desc: '支持 3 / 5 / 10 / 15 秒录制，实时预览摇杆与按键轨迹，支持按住循环与按一下播一次两种模式。',
+      points: [
+        '录制内容保存到本地，重启自动加载',
+        '触发键默认 F6，可在宏窗口内改成其它键',
+        '测试播放：点一下切回游戏自动播一遍'
+      ]
+    }
+  };
+  var tabs = document.querySelectorAll('.shot-tab');
+  var img = document.getElementById('shotImg');
+  var nameEl = document.getElementById('shotName');
+  var titleEl = document.getElementById('shotTitle');
+  var descEl = document.getElementById('shotDesc');
+  var pointsEl = document.getElementById('shotPoints');
+  function render(key){
+    var s = SHOTS[key]; if (!s) return;
+    img.classList.add('fading');
+    setTimeout(function(){
+      img.src = s.img; img.alt = s.alt;
+      img.width = s.w; img.height = s.h;
+      img.classList.remove('fading');
+    }, 140);
+    nameEl.textContent = s.name + ' — 键鼠转手柄 v2.3';
+    titleEl.textContent = s.title;
+    descEl.textContent = s.desc;
+    pointsEl.innerHTML = '';
+    s.points.forEach(function(p){ var li = document.createElement('li'); li.textContent = p; pointsEl.appendChild(li); });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      render(tab.getAttribute('data-shot'));
+    });
+  });
+  render('main');
+})();
+
+/* ===== 授权本地校验 ===== */
 function b64url(s){
   s = s.replace(/-/g,"+").replace(/_/g,"/");
   while (s.length % 4) s += "=";
@@ -427,7 +970,6 @@ async function verifyLicense(code, machine){
   msg += "  ·  编号 " + sn;
   return {msg: msg, expired: exp !== "0" && new Date(exp + "T23:59:59").getTime() < Date.now()};
 }
-
 (function(){
   var btn = document.getElementById("vBtn"), res = document.getElementById("vRes");
   if (!btn) return;
