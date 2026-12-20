@@ -1,4 +1,4 @@
-键鼠转手柄 v2.1 使用说明
+键鼠转手柄 v2.2 使用说明
 ============================
 
 用途
@@ -25,6 +25,8 @@
   4. 回到游戏，窗口失去焦点没关系，程序会自动切到后台待机。
   5. 默认热键：F8 暂停/恢复，F9 退出，F7 切换开镜档位（在「高级设置」里开启分档后生效）。
      热键可以在「高级设置」里改成别的键。
+  6. 所有参数（含高级设置里的开关、预设、热键）改完会自动保存，直接关掉重开也会保留；
+     保存时会顺便留一份 .bak 备份。
 
 三、调手感（按顺序）
   1. 转向速度：鼠标很钝、转不过身 → 往左拉（数值越小越灵敏）；
@@ -42,6 +44,8 @@
   · 压枪补偿：0~100，开火时自动往下压一点，对抗后坐力。
   · 曲线预览：实时看到当前曲线形状。
   · 调参向导：三步问答自动帮你调 转向 / 开镜 / 曲线。
+  · 鼠标界面：开启「光标出现时暂停映射」后，游戏里出现鼠标光标（菜单、背包等）时
+    自动暂停手柄输出，避免鼠标界面和手柄界面来回闪；光标隐藏后自动恢复。
   · 快捷键：点一下按钮再按新键即可改，Esc 取消。
 
 五、面板说明
@@ -49,26 +53,29 @@
   鼠标数据  —— 三路采集的每秒事件数。若全是 0，点「采集：自动」循环切换：
                自动 → 原始输入 → 鼠标钩子 → 光标跟随，哪一路数字动起来就用哪一路。
   输出      —— 当前虚拟手柄的推杆幅度（0% 表示回中）。
+  状态      —— 显示「鼠标界面」时表示检测到光标、映射已临时暂停；光标隐藏后自动恢复为「运行中」。
 
 六、注意
   · 文件不要拆开，「Nefarius.ViGEm.Client.dll」必须和 exe 放在同一目录。
   · 需要管理员权限；杀毒软件可能报毒（虚拟手柄驱动属正常行为），加信任即可。
   · 不要在游戏里同时开真手柄；虚拟手柄会占用一个手柄槽位。
   · 设置保存在 %APPDATA%\键鼠转手柄.ini，预设保存在 %APPDATA%\键鼠转手柄.presets.txt，
-    删掉即恢复出厂。
+    每次修改自动保存并保留同名的 .bak 备份；删掉主文件和备份即恢复出厂。
+    如果 ini 被改坏，程序会自动读取 .bak。
   · 授权信息保存在 %APPDATA%\键鼠转手柄.lic，到期的授权会在启动时重新要求激活。
 
 七、常见问题
   没反应   → 检查游戏输入是否已切到手柄；再按 F8 看是否被暂停。
-  乱闪     → 「窗口置顶」关掉；鼠标数据里挑一个稳定的采集方式。
+  鼠标界面和手柄界面来回闪 → 到「高级设置 → 鼠标界面」确认「光标出现时暂停映射」已打开；
+              光标出现时状态会显示「鼠标界面」，这时手柄输出自动暂停，光标隐藏后恢复。
   转不满   → 提高转向速度；按 F8 暂停后用手柄设置里校准摇杆。
   提示授权码无效 → 确认复制的是完整一串、机器码没换过；时间被改乱了就先把系统时间调准。
 
 八、官网与下载
   官网：https://xing-fff.github.io/keymousetopad/
   源码仓库：https://github.com/xing-fff/keymousetopad
-  下载主链接：https://xing-fff.github.io/keymousetopad/keymousetopad-v2.1.zip
-  国内下载①：https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.1.zip
-  国内下载②：https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.1.zip
+  下载主链接：https://xing-fff.github.io/keymousetopad/keymousetopad-v2.2.zip
+  国内下载①：https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.2.zip
+  国内下载②：https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.2.zip
   使用说明：https://xing-fff.github.io/keymousetopad/guide.txt
   使用说明加速：https://gh-proxy.com/https://raw.githubusercontent.com/xing-fff/keymousetopad/main/guide.txt
