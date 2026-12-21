@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>键鼠转手柄 · THE FINALS 国服 · 虚拟手柄 v2.3</title>
-<meta name="description" content="键鼠转手柄 v2.3：把鼠标键盘实时映射成虚拟 Xbox 360 手柄，支持键盘改键、内置宏、开镜分档、压枪补偿与鼠标界面识别。¥9.99 永久授权，一机一码。">
+<title>宙斯 Zeus · THE FINALS 国服 · 虚拟手柄 v2.7.0</title>
+<meta name="description" content="宙斯 Zeus v2.7.0：把鼠标键盘映射成虚拟 Xbox 360 手柄，自动读取《终极角逐》控制设置并做线性跟手校准，支持 21 个动作改键、内置宏、开镜分档、压枪补偿和鼠标隔离。¥9.99 永久授权，一机一码。">
 <meta name="theme-color" content="#050508">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%235b8def'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='11' y='21' width='42' height='22' rx='11' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M22 28v8M18 32h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='41' cy='29' r='2.6' fill='white'/%3E%3Ccircle cx='47' cy='35' r='2.6' fill='white'/%3E%3C/svg%3E">
 <style>
@@ -100,7 +100,7 @@ header.scrolled{background:rgba(6,6,13,.8);backdrop-filter:blur(20px);-webkit-ba
 
 .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
 .shot-glow{position:absolute;left:50%;top:50%;width:440px;height:440px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(124,92,252,.46) 0%,rgba(91,141,239,.14) 42%,transparent 70%);filter:blur(26px);pointer-events:none}
-.shot-frame{position:relative;z-index:2;width:min(356px,82vw);border-radius:18px;overflow:hidden;background:rgba(10,10,20,.9);border:1px solid rgba(255,255,255,.14);box-shadow:0 46px 110px rgba(0,0,0,.74),0 0 0 1px rgba(124,92,252,.12);transform:perspective(1200px) rotateY(-8deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shot-frame{position:relative;z-index:2;width:min(480px,90vw);border-radius:18px;overflow:hidden;background:rgba(10,10,20,.9);border:1px solid rgba(255,255,255,.14);box-shadow:0 46px 110px rgba(0,0,0,.74),0 0 0 1px rgba(124,92,252,.12);transform:perspective(1200px) rotateY(-5deg) rotateX(1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .hero-visual:hover .shot-frame{transform:perspective(1200px) rotateY(-2deg) rotateX(0) translateY(-5px)}
 .shot-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);font-size:10.5px;color:var(--dim)}
 .shot-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#3b3a52}
@@ -360,9 +360,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
 
 <header id="topbar">
   <div class="container nav">
-    <a class="brand" href="#home" aria-label="键鼠转手柄 首页">
+    <a class="brand" href="#home" aria-label="宙斯 Zeus 首页">
       <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
-      <span class="brand-name">键鼠转手柄<small>KEYMOUSE → GAMEPAD</small></span>
+      <span class="brand-name">宙斯 Zeus<small>ZEUS · KM TO GAMEPAD</small></span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#features">功能</a>
@@ -374,7 +374,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
       <a href="#faq">常见问题</a>
     </nav>
     <div class="nav-actions">
-      <span class="ver-chip">v2.3</span>
+      <span class="ver-chip">v2.7.0</span>
       <a class="btn btn-ghost btn-sm" href="#download">下载</a>
       <a class="btn btn-primary btn-sm" href="#buy">购买 <span data-price>¥9.99</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -387,11 +387,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="badge"><i></i> v2.3 已发布 · 键盘改键 + 内置宏</div>
+        <div class="badge"><i></i> v2.7.0 已发布 · 自动校准 + 更名为宙斯 Zeus</div>
         <h1>让键鼠，<br>成为你的<br class="br-mobile"> <span class="grad">虚拟手柄。</span></h1>
-        <p class="lead">不买转换器硬件。程序把鼠标和键盘实时映射成一只虚拟 Xbox 360 手柄，游戏原生识别，辅助瞄准与转向平滑跟着生效。只发输入信号，不碰游戏内存。</p>
+        <p class="lead">不用买转换器。宙斯 Zeus 把鼠标和键盘映射成一只虚拟 Xbox 360 手柄，自动读取游戏内的鼠标、手柄灵敏度、右摇杆死区和开镜倍率，按游戏设置换算成线性跟手；只发输入信号，不碰游戏内存。</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#download">立即下载 v2.3
+          <a class="btn btn-primary" href="#download">立即下载 v2.7.0
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
           </a>
           <a class="btn btn-ghost" href="#updates">查看更新内容 <span aria-hidden="true">→</span></a>
@@ -399,15 +399,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
         <div class="hero-stats">
           <div><b data-price>¥9.99</b><span>永久买断</span></div>
           <div><b>354</b><span>已售份数</span></div>
-          <div><b>13 键</b><span>键盘自定义</span></div>
+          <div><b>21 键</b><span>键盘自定义</span></div>
           <div><b>0 硬件</b><span>纯软件虚拟手柄</span></div>
         </div>
       </div>
       <div class="hero-visual">
         <div class="shot-glow" aria-hidden="true"></div>
         <div class="shot-frame">
-          <div class="shot-bar"><i></i><i></i><i></i><span>键鼠转手柄 — 终极角逐 · v2.3</span></div>
-          <img src="img/main.png" width="606" height="767" alt="键鼠转手柄 v2.3 主界面">
+          <div class="shot-bar"><i></i><i></i><i></i><span>宙斯 Zeus — 终极角逐 · v2.7.0</span></div>
+          <img src="img/main.png" width="986" height="757" alt="宙斯 Zeus v2.7.0 主界面">
         </div>
         <div class="float-chip chip1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.5 6.8 19.3l1-5.9L3.5 9.2l5.9-.8z"/></svg>
@@ -422,8 +422,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     </div>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>虚拟 Xbox 360 手柄</span><span>60–500 Hz 输出</span><span>13 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>鼠标界面识别</span><span>一机一码授权</span>
-        <span>虚拟 Xbox 360 手柄</span><span>60–500 Hz 输出</span><span>13 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>鼠标界面识别</span><span>一机一码授权</span>
+        <span>虚拟 Xbox 360 手柄</span><span>125–1000 Hz 输出</span><span>21 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>自动读取游戏配置</span><span>一机一码授权</span>
+        <span>虚拟 Xbox 360 手柄</span><span>125–1000 Hz 输出</span><span>21 键自定义</span><span>内置宏录制</span><span>开镜三档切换</span><span>压枪补偿</span><span>自动读取游戏配置</span><span>一机一码授权</span>
       </div>
     </div>
   </section>
@@ -433,8 +433,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     <div class="container">
       <div class="sec-head reveal">
         <div class="sec-kicker"><span class="num">01</span> / FEATURES</div>
-        <h2>专为「键鼠打手柄局」而生</h2>
-        <p>从灵敏度到手感，从按键到宏，一套顺手就够。全部功能都包含在 ¥9.99 永久授权里。</p>
+        <h2>常用功能，一页看完</h2>
+        <p>从自动校准到按键、宏和鼠标隔离，¥9.99 永久授权里都包含。</p>
       </div>
       <div class="feature-grid reveal">
         <article class="feature-card">
@@ -445,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 2.5v6M7 11h10"/></svg></div>
           <h3>鼠标 → 右摇杆</h3>
-          <p>移动换算成右摇杆推量，平滑方向、响应曲线、开镜倍率都能独立调，甩枪和跟枪各有手感。</p>
+          <p>自动读取游戏里的鼠标灵敏度、手柄水平/垂直灵敏度、右摇杆死区和开镜倍率，按游戏设置换算成线性跟手；不做自动补转，也不堆速度曲线。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><path d="M12 2v4.2M12 17.8V22M2 12h4.2M17.8 12H22"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></div>
@@ -459,23 +459,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5.5" width="20" height="13" rx="3"/><path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 13.5h.01M18 13.5h.01M9.5 13.5h5"/></svg></div>
-          <h3>键盘改键 · 13 个动作 <span class="pill-new">NEW</span></h3>
-          <p>前移、A/B/X/Y、肩键、Start、Back 等 13 个动作自由绑定；撞键自动互换，保存后重启不丢。</p>
+          <h3>键盘改键 · 21 个动作</h3>
+          <p>左摇杆四向、A/B/X/Y、LB/RB、L3/R3、十字键、Start/Back/Guide、LT/RT 都能改；撞键自动互换，保存后重启不丢。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M7.5 9.2l3.8 2.8-3.8 2.8z"/><path d="M13.5 9.5h3.5v5h-3.5z"/></svg></div>
-          <h3>内置宏 · 按住或单次播放 <span class="pill-new">NEW</span></h3>
-          <p>录 3 / 5 / 10 / 15 秒的鼠标键盘操作；按住循环或按一下播一次，触发键默认 <span class="inline-kbd">F6</span>，可改。</p>
+          <h3>内置宏 · 最长 60 秒</h3>
+          <p>支持 3 / 5 / 10 / 15 秒或触发键结束（最长 60 秒）录制；按住循环或按一下播一次，触发键默认 <span class="inline-kbd">F6</span>，可改。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2.2-5.5 4 12 2.4-6.5H21"/></svg></div>
-          <h3>60–500 Hz 输出频率</h3>
-          <p>默认 125 Hz，低配也稳；追求更跟手可上调到 250 Hz 或更高，按你的电脑和网络环境来。</p>
+          <h3>125–1000 Hz 输出频率</h3>
+          <p>125 / 250 / 500 / 1000 Hz 四档，默认 500 Hz；按鼠标回报率选同一档或更高。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5l14 7.2-6.3 1.5-1.7 6.2z"/><path d="M14 14l4.5 4.5"/></svg></div>
-          <h3>鼠标界面识别</h3>
-          <p>检测到游戏光标（菜单、背包）时自动暂停映射，光标隐藏后恢复，告别鼠标 UI 与手柄 UI 来回闪。</p>
+          <h3>Interception 鼠标隔离</h3>
+          <p>游戏前台接管时隔离物理鼠标，切回桌面、暂停或退出时自动放行；避免鼠标移动触发键鼠 UI 与手柄 UI 来回切换。Interception 驱动需按说明自行安装。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 3v5.8c0 4.7-3.3 7.8-8 9.1-4.7-1.3-8-4.4-8-9.1V5.8z"/><path d="M8.3 11.8l2.5 2.5 4.9-5.2"/></svg></div>
@@ -491,27 +491,27 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     <div class="container">
       <div class="sec-head reveal">
         <div class="sec-kicker"><span class="num">02</span> / SHOWCASE</div>
-        <h2>四个窗口，把该调的都调好</h2>
-        <p>主界面调手感，高级设置拉细节，键盘改键和内置宏按你的习惯来。点下面的标签切换真实界面截图。</p>
+        <h2>四个窗口，常用设置都在这里</h2>
+        <p>主界面看自动校准和跟手倍率，高级设置调预设、开镜分档和压枪，键盘改键、内置宏按你的习惯来。</p>
       </div>
       <div class="showcase-grid reveal">
         <div class="showcase-left">
           <div class="shot-tabs" id="shotTabs" role="tablist" aria-label="界面截图切换">
             <button class="shot-tab active" type="button" role="tab" aria-selected="true" data-shot="main">主界面</button>
             <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="adv">高级设置</button>
-            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="keymap">键盘改键 <span class="pill-new">NEW</span></button>
-            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="macro">内置宏 <span class="pill-new">NEW</span></button>
+            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="keymap">键盘改键</button>
+            <button class="shot-tab" type="button" role="tab" aria-selected="false" data-shot="macro">内置宏</button>
           </div>
           <div class="showcase-frame">
             <div class="frame-bar"><i></i><i></i><i></i><span id="shotName">主界面</span></div>
-            <div class="frame-body"><img id="shotImg" src="img/main.png" width="606" height="767" alt="键鼠转手柄 主界面截图"></div>
+            <div class="frame-body"><img id="shotImg" src="img/main.png" width="986" height="757" alt="宙斯 Zeus v2.7.0 主界面截图"></div>
           </div>
         </div>
         <div class="showcase-info">
-          <h3 id="shotTitle">主界面，一屏调好所有手感</h3>
-          <p id="shotDesc">常用参数全部放在主界面：转向速度、开镜灵敏度、曲线、输出频率、平滑、键盘映射、窗口置顶、鼠标 DPI 和采集模式。</p>
+          <h3 id="shotTitle">主界面，自动读取游戏设置</h3>
+          <p id="shotDesc">主界面显示游戏鼠标灵敏度、手柄水平/垂直灵敏度、右手死区、响应曲线和开镜倍率；只填「跟手倍率」「开镜额外倍率」，其余由游戏配置换算。</p>
           <ul class="shot-points" id="shotPoints"></ul>
-          <div class="showcase-note">截图均来自 v2.3 实际运行界面，不含演示占位图。</div>
+          <div class="showcase-note">截图来自宙斯 Zeus v2.7.0 实际运行界面，不含演示占位图。</div>
         </div>
       </div>
     </div>
@@ -528,10 +528,81 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
       <div class="timeline">
         <article class="update-card latest reveal">
           <div class="up-head">
-            <span class="up-ver">v2.3</span>
-            <span class="up-date">2026-12-20</span>
+            <span class="up-ver">v2.7.0</span>
+            <span class="up-date">2026-12-21</span>
             <span class="up-new">当前版本</span>
           </div>
+          <h3>更名为宙斯 Zeus</h3>
+          <ul>
+            <li>程序名称改为「宙斯 Zeus」，主程序文件名改为 Zeus.exe；窗口、托盘、标题栏和授权窗口同步更名。</li>
+            <li>配置格式、存档路径和授权文件沿用旧版，升级后无需重新激活。</li>
+            <li>摇杆满偏后存在游戏侧最高转速上限，软件改动不能突破这个上限。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.6.0</span><span class="up-date">2026-12-21</span></div>
+          <h3>自动读取游戏配置，按线性跟手校准</h3>
+          <ul>
+            <li>自动读取《终极角逐》控制设置：鼠标灵敏度、手柄水平/垂直灵敏度、右手死区、开镜灵敏度和响应曲线，按这些参数把鼠标位移换算成摇杆偏转。</li>
+            <li>新增「跟手倍率」「开镜额外倍率」；曲线固定按游戏配置线性输出，去掉速度曲线、平滑和补量。</li>
+            <li>游戏内若仍开着「视角加速 / Look Acceleration / Look Boost」，主界面会黄色提示；建议设为 0，否则手感不会完全线性。</li>
+            <li>移除输出死区；鼠标停下后最多保持约 3~16 毫秒再回中；存档变化后约 1.5 秒内自动刷新校准。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.5.3</span><span class="up-date">2026-12-21</span></div>
+          <h3>按鼠标真实输入间隔映射</h3>
+          <ul>
+            <li>修复输出频率高于鼠标回报率时，无鼠标事件的帧会让摇杆回中、快速甩动时视角跟不上的问题。</li>
+            <li>按鼠标实际输入间隔计算速度，并用约 3~16 毫秒的自适应保持跨过输入空档。</li>
+            <li>曲线范围改为 40~100（100 为线性）；移除 6% 输出死区，取消自动补量和强制满偏。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.5.2</span><span class="up-date">2026-12-21</span></div>
+          <h3>直接映射与主界面整理</h3>
+          <ul>
+            <li>去掉快甩补量与方向平滑，改为直接映射，鼠标停下立即回中。</li>
+            <li>重排主界面，修复控件拥挤和按钮超出卡片的问题。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.5.1</span><span class="up-date">2026-12-21</span></div>
+          <h3>补量分档调整</h3>
+          <ul>
+            <li>调整快甩补量的时长分档与平滑处理；该方案在后续版本中移除。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.5.0</span><span class="up-date">2026-12-21</span></div>
+          <h3>鼠标附加键与高精度输出</h3>
+          <ul>
+            <li>修复按住左右 Ctrl / Shift 时按键仍会漏进游戏、触发键鼠 UI 闪烁的问题。</li>
+            <li>新增鼠标附加键映射：滚轮上 / 下、中键、侧键 4、侧键 5，可在主界面「鼠标附加键…」里改。</li>
+            <li>输出频率改为 125 / 250 / 500 / 1000 Hz 四档，默认 500 Hz，输出节拍改为高精度等待。</li>
+            <li>加入快甩补量实验功能（v2.5.2 起移除）；配置升级到 v250。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.4.0</span><span class="up-date">2026-12-20</span></div>
+          <h3>Interception 鼠标隔离</h3>
+          <ul>
+            <li>物理鼠标隔离改用 Interception 鼠标过滤驱动，不再依赖 HidHide；只在游戏前台且程序接管时拦截，暂停、退出或切回桌面时自动放开。</li>
+            <li>修复鼠标移动导致游戏在手柄 / 键鼠 UI 之间来回切换、影响手柄辅助瞄准的问题。</li>
+            <li>新增退出守护：主程序异常退出时自动清除 Interception 鼠标过滤，避免物理鼠标被一直吞掉。</li>
+            <li>首次安装或升级后需重启 Windows 一次，让鼠标过滤驱动完成绑定。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.3.9</span><span class="up-date">2026-12-20</span></div>
+          <h3>暗色标题栏、21 动作改键与原生输入修复</h3>
+          <ul>
+            <li>暗色标题栏去掉顶部白边；手柄 21 个动作全部可改键。</li>
+            <li>修复原生输入问题；内置宏继续保留，并优化窗口与界面。</li>
+          </ul>
+        </article>
+        <article class="update-card reveal">
+          <div class="up-head"><span class="up-ver">v2.3</span><span class="up-date">2026-12-20</span></div>
           <h3>键盘改键 + 内置宏 + 配置记忆修复</h3>
           <ul>
             <li>新增「键盘改键」窗口：13 个手柄动作自由绑定，重复键自动互换，配置随改随存。</li>
@@ -580,10 +651,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
           <div class="buy-main">
             <div class="pay-badge"><i></i> 付费版 · 全部功能</div>
             <h2>一次买断，<br>永久使用。</h2>
-            <p><span data-price>¥9.99</span> 解锁全部功能与后续更新：虚拟手柄、开镜分档、压枪补偿、键盘改键、内置宏。没有订阅，没有二次收费。</p>
+            <p><span data-price>¥9.99</span> 解锁全部功能与后续更新：自动读取游戏配置、线性跟手、开镜分档、压枪补偿、21 动作键盘改键、内置宏和 Interception 鼠标隔离。没有订阅，没有二次收费。</p>
             <ul class="checklist">
               <li>永久授权 · 一机一码，离线激活</li>
-              <li>包含 v2.3 全部功能与后续版本更新</li>
+              <li>包含宙斯 Zeus v2.7.0 全部功能与后续版本更新</li>
               <li>已售 354 份，持续维护与更新公告</li>
               <li>微信 / QQ / 闲鱼均可下单，发机器码即出码</li>
             </ul>
@@ -632,28 +703,28 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     <div class="container">
       <div class="sec-head reveal">
         <div class="sec-kicker"><span class="num">05</span> / DOWNLOAD</div>
-        <h2>下载 v2.3 完整包</h2>
-        <p>完整包包含主程序、虚拟手柄驱动安装包和使用说明，解压即用。</p>
+        <h2>下载宙斯 Zeus v2.7.0</h2>
+        <p>完整包包含 Zeus.exe、虚拟手柄客户端 DLL、ViGEmBus 驱动安装包和使用说明，解压即用；Interception 鼠标隔离驱动按说明另行安装。</p>
       </div>
       <div class="dl-card reveal">
         <div class="dl-main">
           <div class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg></div>
           <div>
-            <h3>键鼠转手柄 v2.3 · Windows 64 位</h3>
-            <p>约 4.2 MB · 含 ViGEmBus 驱动安装包 · 解压即用</p>
-            <small>系统要求：Windows 10 / 11 64 位 · 需要管理员权限 · 杀毒软件可能误报，加信任即可</small>
+            <h3>宙斯 Zeus v2.7.0 · Windows 64 位</h3>
+            <p>约 4.3 MB · 含 ViGEmBus 驱动安装包 · 解压即用</p>
+            <small>系统要求：Windows 10 / 11 64 位 · 需要管理员权限读取游戏设置 · 杀毒软件可能误报，加信任即可</small>
           </div>
         </div>
         <div class="dl-btns">
-          <a class="btn btn-primary" href="keymousetopad-v2.3.zip" download>下载压缩包</a>
+          <a class="btn btn-primary" href="zeus-v2.7.0.zip" download>下载压缩包</a>
           <a class="btn btn-ghost" href="guide.txt" target="_blank" rel="noopener">使用说明</a>
         </div>
       </div>
       <div class="mirror reveal">
         <span>GitHub 打不开？走国内加速：</span>
-        <a href="https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/keymousetopad-v2.3.zip" target="_blank" rel="noopener">国内下载 ①</a>
+        <a href="https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v2.7.0.zip" target="_blank" rel="noopener">国内下载 ①</a>
         <span class="dot">·</span>
-        <a href="https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/keymousetopad-v2.3.zip" target="_blank" rel="noopener">国内下载 ②</a>
+        <a href="https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v2.7.0.zip" target="_blank" rel="noopener">国内下载 ②</a>
         <span class="dot">·</span>
         <a href="https://gh-proxy.com/https://raw.githubusercontent.com/xing-fff/keymousetopad/main/guide.txt" target="_blank" rel="noopener">说明书加速打开</a>
       </div>
@@ -683,7 +754,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
           <ul class="plain">
             <li>授权码只对这一台电脑有效，重装系统或换硬件后机器码会变，需重新获取。</li>
             <li>可以给授权设置到期日，也可以设成永久；本店默认永久。</li>
-            <li>授权文件存在 <span class="code">%APPDATA%\键鼠转手柄.lic</span></li>
+            <li>授权文件存在 <span class="code">%APPDATA%\键鼠转手柄.lic</span>；宙斯 Zeus 沿用旧文件名，从旧版升级不需要重新激活</li>
           </ul>
         </div>
       </div>
@@ -715,19 +786,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
       <div class="faq-list reveal">
         <details open>
           <summary>会不会影响游戏公平 / 会不会被封号？</summary>
-          <div class="faq-body">程序只把键鼠信号转换成虚拟手柄输入，不读游戏内存、不注入、不改游戏文件。它和硬件转换器（XIM、Cronus 等）是同一类东西：游戏看到的就是一只普通 Xbox 手柄。不过手柄辅助瞄准在各游戏里都属于灰色地带，用不用自己决定。</div>
+          <div class="faq-body">程序只把键鼠信号转换成标准 Xbox 手柄输入，不读游戏内存、不注入、不改游戏文件；游戏看到的是一只普通 Xbox 360 手柄。是否允许使用转换器、是否开启手柄辅助瞄准，请按你所在游戏的规则自行判断。</div>
         </details>
         <details>
           <summary>鼠标界面和手柄界面还是会来回闪怎么办？</summary>
-          <div class="faq-body">v2.2 起已加入「鼠标界面识别」：光标出现时暂停手柄映射，光标隐藏后自动恢复。到「高级设置 → 鼠标界面」确认「光标出现时暂停映射（推荐开启）」处于打开状态；如果之前勾过「屏蔽物理鼠标」或「窗口置顶」，也可以先关掉试试。</div>
+          <div class="faq-body">v2.7.0 用 Interception 鼠标隔离：只在游戏前台且程序接管时拦截物理鼠标，切回桌面、暂停或退出时自动放开。确认游戏在前台时底部显示「鼠标隔离：已拦截物理鼠标」；若提示未绑定，重启 Windows 后再试；若显示「鼠标隔离已关闭」，打开主界面「锁定鼠标」开关。首次使用 Interception 驱动需按说明安装并重启。</div>
         </details>
         <details>
           <summary>键盘改键和内置宏怎么用？</summary>
-          <div class="faq-body">主界面点「键盘改键…」可以改 13 个手柄动作，重复键会自动互换；改键要主界面开「键盘也映射」才生效。点「内置宏（F6）…」可以录制 3 / 5 / 10 / 15 秒的鼠标键盘操作，支持按住循环和按一下播一次，触发键默认 F6 也能改。键位和宏内容都会自动保存，重启不丢。</div>
+          <div class="faq-body">主界面点「键盘改键…」可以改 21 个手柄动作，重复键会自动互换；改键后默认打开「键盘也映射」，游戏在前台接管时生效。点「内置宏（F6）…」可选 3 / 5 / 10 / 15 秒或触发键结束（最长 60 秒）录制鼠标键盘操作，支持按住循环和按一下播一次，触发键默认 F6 也能改。键位和宏内容都会自动保存，重启不丢。</div>
         </details>
         <details>
-          <summary>为什么之前改过的设置重进就没了？</summary>
-          <div class="faq-body">v2.3 已修复配置记忆：主界面滑块 / 开关、鼠标 DPI、采集模式、高级设置、键盘改键、宏配置与宏内容都会在每次改动后自动保存，重开程序直接沿用。如果你还有旧版遗留问题，下载 v2.3 完整包覆盖主程序即可（不要拆走 <code>Nefarius.ViGEm.Client.dll</code>）。</div>
+          <summary>旧版的设置和授权还在吗？</summary>
+          <div class="faq-body">在。宙斯 Zeus 仍沿用 <code>%APPDATA%\键鼠转手柄.ini</code>、预设、宏文件和授权文件，从旧版升级不需要重新激活，键位和设置会自动迁移。请完整解压，不要单独拆走 <code>Nefarius.ViGEm.Client.dll</code>；如果 ini 损坏，程序会尝试读取同名 .bak 备份。</div>
+        </details>
+        <details>
+          <summary>为什么鼠标还是不跟手，或者快甩转不满？</summary>
+          <div class="faq-body">先在游戏 设置 → 控制 → 手柄 里确认：视角曲线 = 线性，视角加速 = 0，水平/垂直视角加速 = 0，手柄水平/垂直灵敏度尽量调高。程序会自动读取这些值并重算，主页若出现黄色加速提示，说明游戏内仍有视角加速。摇杆满偏后存在游戏侧最高转速上限，纯摇杆输入无法突破这个上限。</div>
         </details>
         <details>
           <summary>游戏里没反应？</summary>
@@ -755,7 +830,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     <div>
       <div class="foot-brand">
         <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
-        <div><h4>键鼠转手柄</h4><p>THE FINALS 国服 · 虚拟手柄 v2.3</p></div>
+        <div><h4>宙斯 Zeus</h4><p>THE FINALS 国服 · 虚拟手柄 v2.7.0</p></div>
       </div>
     </div>
     <div class="foot-links">
@@ -768,7 +843,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
       <a href="https://github.com/xing-fff/keymousetopad" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="foot-note">
-      <span>© 2026 键鼠转手柄 · 永久授权 · 一机一码</span>
+      <span>© 2026 宙斯 Zeus · 永久授权 · 一机一码</span>
       <span>本工具仅用于个人娱乐，请遵守所在游戏的用户协议。</span>
     </div>
   </div>
@@ -851,46 +926,47 @@ const PUB_Y = "hWFfaJfYICEt987DwUn1Jrnb9pQNt/nFKPQBAbzkyBg=";
   var SHOTS = {
     main: {
       name: '主界面',
-      img: 'img/main.png', w: 606, h: 767,
-      alt: '键鼠转手柄 主界面截图',
-      title: '主界面，一屏调好所有手感',
-      desc: '常用参数全部放在主界面：转向速度、开镜灵敏度、曲线、输出频率、平滑、键盘映射、窗口置顶、鼠标 DPI 和采集模式。',
+      img: 'img/main.png', w: 986, h: 757,
+      alt: '宙斯 Zeus v2.7.0 主界面截图',
+      title: '主界面，自动读取游戏设置',
+      desc: '主界面显示游戏配置校准结果：鼠标灵敏度、手柄水平/垂直灵敏度、右手死区和响应曲线；只调跟手倍率、开镜额外倍率和输出频率。',
       points: [
-        '转向 / 开镜 / 曲线 / 频率 4 个滑块 + DPI 与采集方式',
-        '底部三大按钮：暂停（F8）· 内置宏（F6）· 退出（F9）',
-        '所有改动自动保存，重进游戏直接沿用'
+        '自动读取鼠标/手柄灵敏度、死区、开镜倍率与响应曲线',
+        '跟手倍率 / 开镜额外倍率 = 100% 时按游戏配置 1:1 线性换算',
+        '125 / 250 / 500 / 1000 Hz 输出；鼠标停下后约 3~16 毫秒内回中',
+        '底部热键：暂停（F8）· 内置宏（F6）· 退出（F9）'
       ]
     },
     adv: {
       name: '高级设置',
       img: 'img/adv.png', w: 566, h: 811,
-      alt: '键鼠转手柄 高级设置窗口截图',
-      title: '高级设置，把细节拉满',
-      desc: '手感预设、开镜分档、压枪补偿、曲线预览、调参向导和自定义热键都集中在一个窗口。',
+      alt: '宙斯 Zeus v2.7.0 高级设置窗口截图',
+      title: '高级设置，细节都在这里',
+      desc: '手感预设、开镜分档、压枪补偿、游戏配置校准说明、调参向导和自定义热键集中在一个窗口。',
       points: [
-        '均衡 / 近战 / 狙击 三套预设，也能保存自己的手感',
-        '低 / 中 / 高倍三档开镜灵敏度，F7 切换（可改键）',
-        '曲线预览 + 三步调参向导，不用自己猜参数'
+        '均衡 / 近战（快） / 狙击（稳）三套预设，也能保存自己的手感',
+        '低 / 中 / 高倍三档开镜额外倍率，F7 切换（可改键）',
+        '曲线按游戏配置强制线性；两步调参向导只调跟手和开镜'
       ]
     },
     keymap: {
       name: '键盘改键',
-      img: 'img/keymap.png', w: 526, h: 651,
-      alt: '键鼠转手柄 键盘改键窗口截图',
+      img: 'img/keymap.png', w: 786, h: 649,
+      alt: '宙斯 Zeus v2.7.0 键盘改键窗口截图',
       title: '键盘改键，按你的习惯来',
-      desc: '13 个手柄动作都能改成顺手的键盘键；按到重复键时会自动与原动作互换，不会互相抢键。',
+      desc: '21 个手柄动作都能改成顺手的键盘键；按到重复键时会自动与原动作互换，不会互相抢键。',
       points: [
-        '13 个动作：移动、A/B/X/Y、肩键、摇杆按下、Start/Back',
+        '21 个动作：左摇杆四向、A/B/X/Y、LB/RB、L3/R3、十字键四向、Start/Back/Guide、LT/RT',
         '点击右侧按钮再按新键即可绑定，Esc 取消',
-        '改键立即保存到配置，重启后仍然生效'
+        '改键默认打开「键盘也映射」，改键立即保存到配置，重启后仍然生效'
       ]
     },
     macro: {
       name: '内置宏',
-      img: 'img/macro.png', w: 650, h: 499,
-      alt: '键鼠转手柄 内置宏窗口截图',
+      img: 'img/macro.png', w: 686, h: 549,
+      alt: '宙斯 Zeus v2.7.0 内置宏窗口截图',
       title: '内置宏，录一遍就能用',
-      desc: '支持 3 / 5 / 10 / 15 秒录制，实时预览摇杆与按键轨迹，支持按住循环与按一下播一次两种模式。',
+      desc: '支持 3 / 5 / 10 / 15 秒或「触发键结束（最长 60 秒）」录制，实时预览摇杆与按键轨迹，支持按住循环与按一下播一次两种模式。',
       points: [
         '录制内容保存到本地，重启自动加载',
         '触发键默认 F6，可在宏窗口内改成其它键',
@@ -912,7 +988,7 @@ const PUB_Y = "hWFfaJfYICEt987DwUn1Jrnb9pQNt/nFKPQBAbzkyBg=";
       img.width = s.w; img.height = s.h;
       img.classList.remove('fading');
     }, 140);
-    nameEl.textContent = s.name + ' — 键鼠转手柄 v2.3';
+    nameEl.textContent = s.name + ' — 宙斯 Zeus v2.7.0';
     titleEl.textContent = s.title;
     descEl.textContent = s.desc;
     pointsEl.innerHTML = '';
