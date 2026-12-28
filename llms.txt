@@ -1,6 +1,6 @@
 # 宙斯 Zeus
 
-> 宙斯 Zeus 4.0.1：reWASD 同路线的 Windows 通用输入映射工作台，统一管理键鼠映射、21 动作改键、游戏配置、内置宏与手机赫拉 1.5.0 采集。官网 https://xing-fff.github.io/keymousetopad/ ；完整包下载 https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip ；版本 4.0.1；售价 ¥19.9。
+> 宙斯 Zeus 4.0.1：Windows 通用输入映射工作台，统一管理键鼠映射、21 动作改键、游戏配置、内置宏与手机赫拉 1.5.0 采集。官网 https://xing-fff.github.io/keymousetopad/ ；完整包下载 https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip ；版本 4.0.1；售价 ¥19.9。
 
 ## Agent 安装与配置
 
@@ -10,7 +10,7 @@
 ## 下载
 
 - [宙斯 Zeus 4.0.1 完整包](https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip)
-- 大小：12,248,514 字节；SHA-256：`A0340C0239F78CA4083FE780FC10CBF93E7EEA328A5DF56CEB3E95E8A3246B04`
+- 大小：12,248,477 字节；SHA-256：`F09CD0FAA006BBFF9D8C33A97D2750E9F8BCFA22682CB57851CD3F3F6AE1963A`
 - 镜像：
   - https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.1.zip
   - https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v4.0.1.zip
