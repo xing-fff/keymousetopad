@@ -20,7 +20,7 @@
 - 平台：Windows 10 / 11 64 位；建议管理员运行。
 - 完整包含 `Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、`ViGEmBus_Setup.exe`、WebView2 组件和使用说明。
 - 授权服务器：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev`
-- 健康检查：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health`（正常返回 `{"ok":true,"service":"zeus-license"}`）。
+- 健康检查：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health`（正常返回包含 `ok:true` 和 `service:"zeus-license"` 的 JSON）。
 - 授权方式：买家在宙斯登录窗填写邮箱、自定义密码和卖家发放的一次性卡密，点“卡密激活”；老用户用邮箱和密码登录。一个账号默认绑定一台电脑和一台手机；换机联系卖家解绑。
 - 手机端：赫拉 1.5.0 不单独出售或单独激活，由已登录的宙斯在“开始传输”时授权约 30 天。两端选同一种连接模式：USB（数据线直连，需 USB 调试）或仅局域网（同一 Wi-Fi/子网，UDP 39555，无 ADB）。普通扩展坞接电脑属于主机对主机，不能建立数据链路。
 - 3D 预览：手柄中央按键显示 `ZEUS` 字标；不读游戏内存、不注入、不改游戏文件、不安装 Interception、不隐藏或拦截物理键鼠，使用飞智虚拟手柄总线或 Nefarius ViGEmBus。
