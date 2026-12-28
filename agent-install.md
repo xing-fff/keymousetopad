@@ -5,7 +5,7 @@ language: zh-CN
 canonical: https://xing-fff.github.io/keymousetopad/agent-install.md
 homepage: https://xing-fff.github.io/keymousetopad/
 download: https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip
-sha256: EB4F4DDC60465D9FAA1BA40A777933DC8D4FB3484E4699FBA7FCD426ED633652
+sha256: A0340C0239F78CA4083FE780FC10CBF93E7EEA328A5DF56CEB3E95E8A3246B04
 license_server: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev
 license_health: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health
 updated: 2026-12-29
@@ -72,7 +72,7 @@ PowerShell 下载并校验：
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $zip = Join-Path $env:USERPROFILE 'Downloads\zeus-v4.0.1.zip'
 Invoke-WebRequest -Uri 'https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip' -OutFile $zip
-$want = 'EB4F4DDC60465D9FAA1BA40A777933DC8D4FB3484E4699FBA7FCD426ED633652'
+$want = 'A0340C0239F78CA4083FE780FC10CBF93E7EEA328A5DF56CEB3E95E8A3246B04'
 $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 if ($got -ne $want) { throw "SHA256 不匹配：$got" }
 ```
