@@ -10,15 +10,15 @@
 ## 下载
 
 - [宙斯 Zeus 4.0.1 完整包](https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip)
-- 大小：12,248,477 字节；SHA-256：`F09CD0FAA006BBFF9D8C33A97D2750E9F8BCFA22682CB57851CD3F3F6AE1963A`
+- 大小：13,973,766 字节；SHA-256：`55E7D4FF8049B33D824B788504D57D993EDA356A74A55DAD3E63EC96A69C9CE4`
 - 镜像：
   - https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.1.zip
   - https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v4.0.1.zip
 
 ## 快速事实
 
-- 平台：Windows 10 / 11 64 位；建议管理员运行。
-- 完整包含 `Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、`ViGEmBus_Setup.exe`、WebView2 组件和使用说明。
+- 平台：Windows 10 / 11 64 位；建议管理员运行。首次使用先运行随包 `安装飞智虚拟手柄驱动.cmd`（UAC 确认；退出码 6 表示需重启后重跑验证），再运行 `Zeus.exe`；飞智失败时再用随包 ViGEmBus 回退。
+- 完整包含 `Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、飞智虚拟手柄驱动（`drivers\Flydigi\` + `安装飞智虚拟手柄驱动.cmd` 一键安装/校验脚本）、ViGEmBus 回退、WebView2 组件和使用说明。
 - 授权服务器：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev`
 - 健康检查：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health`（正常返回包含 `ok:true` 和 `service:"zeus-license"` 的 JSON）。
 - 授权方式：买家在宙斯登录窗填写邮箱、自定义密码和卖家发放的一次性卡密，点“卡密激活”；老用户用邮箱和密码登录。一个账号默认绑定一台电脑和一台手机；换机联系卖家解绑。

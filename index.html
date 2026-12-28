@@ -459,7 +459,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="12.8" r=".9" fill="currentColor" stroke="none"/></svg></div>
           <h3>虚拟 Xbox 360 手柄</h3>
-          <p>支持飞智虚拟手柄总线与 ViGEmBus 两条路线，宙斯自动优先选择本机可用总线；不读游戏内存、不注入，开程序就能用。</p>
+          <p>支持飞智虚拟手柄总线与 ViGEmBus 两条路线，完整包已带飞智驱动和一键安装脚本；宙斯自动优先选择本机可用总线，不读游戏内存、不注入，开程序就能用。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 2.5v6M7 11h10"/></svg></div>
@@ -557,7 +557,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
             <li>当前账号显示：主界面标题栏右侧显示登录邮箱与到期时间（永久卡显示“永久”）。</li>
             <li>玩家社区入口：侧栏新增“玩家社区”，可查看/复制当前账号并打开社区与反馈页。</li>
             <li>3D 手柄：中央引导键由圆圈+X 改为 ZEUS 字标。</li>
-            <li>旧版清理：移除旧离线授权代码与生成器、旧手机桥接测试文件名回退、旧单实例名和测试预览文案；驱动与手机 APK 未改动。</li>
+            <li>旧版清理与完整包驱动：移除旧离线授权代码与生成器、旧手机桥接测试文件名回退、旧单实例名和测试预览文案；完整包内置飞智虚拟手柄驱动、安装助手和一键安装/校验脚本，另保留 ViGEmBus 作为回退。</li>
             <li>定位与官网：程序副标题从“通用转换器”更新为“通用输入映射”，官网改用通用输入映射工作台定位，并替换为当前版本实机截图。</li>
           </ul>
         </article>
@@ -735,17 +735,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
       <div class="sec-head reveal">
         <div class="sec-kicker"><span class="num">05</span> / DOWNLOAD</div>
         <h2>下载 Zeus v4.0.1 完整包</h2>
-        <p>完整包包含宙斯主程序、手机赫拉 1.5.0、USB 模式所需的 adb、ViGEmBus 驱动安装包和使用说明；不使用 Interception，不隐藏或拦截物理键鼠。</p>
+        <p>完整包包含宙斯主程序、手机赫拉 1.5.0、USB 模式所需的 adb、飞智虚拟手柄驱动及一键安装/校验脚本、ViGEmBus 回退安装包和使用说明；不使用 Interception，不隐藏或拦截物理键鼠。</p>
       </div>
       <div class="reveal" style="max-width:980px;margin:0 auto 18px;padding:12px 16px;border:1px solid #2c5a3c;border-radius:10px;background:rgba(46,160,90,.08);color:#b9f0cc;font-size:13.5px;line-height:1.75">
-        <b>首次使用：</b>解压运行 <b>Zeus.exe</b> → 新买家在登录窗填邮箱、自定义密码和卡密，点“卡密激活”；老用户直接用邮箱和密码登录 → 手机安装 <b>Hera-v1.5.0.apk</b> → USB 连接电脑，或手机/电脑连同一 Wi‑Fi 后选“局域网”并点“开始传输”。如果电脑已安装飞智虚拟手柄驱动，宙斯会优先使用；没有则回退 ViGEmBus。
+        <b>首次使用：</b>解压后先运行 <b>安装飞智虚拟手柄驱动.cmd</b>（UAC 点“是”；提示需重启时保存工作后重启，再运行一次脚本验证），再运行 <b>Zeus.exe</b> → 新买家在登录窗填邮箱、自定义密码和卡密，点“卡密激活”；老用户直接用邮箱和密码登录 → 手机安装 <b>Hera-v1.5.0.apk</b> → USB 连接电脑，或手机/电脑连同一 Wi‑Fi 后选“局域网”并点“开始传输”。飞智驱动不可用时，再运行随包 <b>ViGEmBus_Setup.exe</b> 回退。
       </div>
       <div class="dl-card reveal">
         <div class="dl-main">
           <div class="dl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg></div>
           <div>
             <h3>Zeus v4.0.1 · Windows 10 / 11 64 位</h3>
-            <p>约 12 MB · 含赫拉 1.5.0 APK、adb、ViGEmBus 安装包 · 解压即用</p>
+            <p>约 14 MB · 内置飞智虚拟手柄驱动与一键安装脚本 · 含赫拉 1.5.0 APK、adb、ViGEmBus 回退 · 解压即用</p>
             <small>系统要求：Windows 10 / 11 64 位 · 建议以管理员身份运行 · 首次使用需联网登录一次</small>
           </div>
         </div>
@@ -893,7 +893,7 @@ https://xing-fff.github.io/keymousetopad/agent-install.md
         </details>
         <details>
           <summary>游戏里没反应？</summary>
-          <div class="faq-body">按顺序检查：① 游戏里的输入设备是否切到「手柄 / 控制器」；② 宙斯手机输入页是否已连接手机并出现输入数据；③ 是否被 F8 暂停；④ 手机端是否已点“开始传输”（USB 需开启 USB 调试）；⑤ 虚拟手柄总线是否可用（已装飞智驱动会自动优先，否则安装随包 ViGEmBus）；⑥ 局域网模式需手机和电脑在同一 Wi‑Fi 且防火墙允许 UDP 39555。</div>
+          <div class="faq-body">按顺序检查：① 游戏里的输入设备是否切到「手柄 / 控制器」；② 宙斯手机输入页是否已连接手机并出现输入数据；③ 是否被 F8 暂停；④ 手机端是否已点“开始传输”（USB 需开启 USB 调试）；⑤ 虚拟手柄总线是否可用（先运行随包“安装飞智虚拟手柄驱动.cmd”，失败时再安装随包 ViGEmBus 回退）；⑥ 局域网模式需手机和电脑在同一 Wi‑Fi 且防火墙允许 UDP 39555。</div>
         </details>
         <details>
           <summary>换了电脑 / 重装系统还能用吗？</summary>
@@ -924,7 +924,7 @@ https://xing-fff.github.io/keymousetopad/agent-install.md
           <li><b>使用用途：</b>本软件仅用于个人学习、娱乐和手柄映射测试。请遵守所在游戏、平台和设备的用户协议及当地法律法规，不要用于外挂、作弊、代练、商业牟利或其他侵害他人权益的行为。</li>
           <li><b>反作弊与账号风险：</b>宙斯通过虚拟手柄总线（飞智驱动 / ViGEmBus）输出信号，不读游戏内存、不注入、不改游戏文件，也不隐藏或拦截物理键鼠。但虚拟手柄和键鼠转换工具仍可能被游戏反作弊识别，部分游戏可能限制、警告或封禁账号；任何软件都无法保证不被检测或零封号。请先自行评估风险并遵守所在游戏规则。</li>
           <li><b>账号与设备：</b>一个账号默认绑定一台电脑和一台手机；更换电脑、更换手机或重装系统后可能需要联系卖家解绑。宙斯登录凭据约 24 小时有效，赫拉授权约 30 天有效，到期需联网续期。</li>
-          <li><b>第三方组件与在线服务：</b>完整包内含 ViGEmBus、ViGEm.NET、WebView2、adb 等第三方组件，其许可与使用风险以各自官方说明为准。在线激活依赖第三方云服务与网络连通性，服务中断、网络受限或云厂商策略变化可能影响登录、续期与赫拉授权；我们会尽力恢复正常，但不承诺永久在线或数据永不丢失。</li>
+          <li><b>第三方组件与在线服务：</b>完整包内含飞智虚拟手柄驱动、ViGEmBus、ViGEm.NET、WebView2、adb 等第三方组件，其许可与使用风险以各自官方说明为准。在线激活依赖第三方云服务与网络连通性，服务中断、网络受限或云厂商策略变化可能影响登录、续期与赫拉授权；我们会尽力恢复正常，但不承诺永久在线或数据永不丢失。</li>
           <li><b>免责范围：</b>在适用法律允许的最大范围内，作者/卖家不对因使用或无法使用本软件造成的账号处罚、数据丢失、设备故障、游戏限制、收益损失或第三方索赔承担责任。</li>
           <li><b>非官方关系：</b>宙斯、赫拉与腾讯、各游戏开发商、飞智、Nefarius、GitHub、Cloudflare 等第三方无隶属、合作或背书关系；相关商标归各自权利人所有。</li>
           <li><b>虚拟商品与未成年人：</b>卡密为虚拟商品，激活或发放后除法律另有规定或卖家另有承诺外，不支持无理由退款；购买前请确认系统兼容性和使用场景。未成年人应在监护人同意和指导下使用。</li>

@@ -5,7 +5,7 @@ language: zh-CN
 canonical: https://xing-fff.github.io/keymousetopad/agent-install.md
 homepage: https://xing-fff.github.io/keymousetopad/
 download: https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip
-sha256: F09CD0FAA006BBFF9D8C33A97D2750E9F8BCFA22682CB57851CD3F3F6AE1963A
+sha256: 55E7D4FF8049B33D824B788504D57D993EDA356A74A55DAD3E63EC96A69C9CE4
 license_server: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev
 license_health: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health
 updated: 2026-12-29
@@ -39,7 +39,7 @@ Get-PSDrive -Name C
 确认：
 
 - Windows 10 / 11 64 位；
-- C 盘至少有 1 GB 可用空间（下载包约 12 MB，解压后约 40 MB，另需驱动和手机 APK 空间）；
+- C 盘至少有 1 GB 可用空间（下载包约 14 MB，解压后约 45 MB，另需驱动和手机 APK 空间）；
 - 可以联网访问 GitHub / jsDelivr 或镜像站；
 - 后续启动宙斯和安装驱动需要管理员权限，请用户准备批准 UAC。
 
@@ -72,7 +72,7 @@ PowerShell 下载并校验：
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $zip = Join-Path $env:USERPROFILE 'Downloads\zeus-v4.0.1.zip'
 Invoke-WebRequest -Uri 'https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip' -OutFile $zip
-$want = 'F09CD0FAA006BBFF9D8C33A97D2750E9F8BCFA22682CB57851CD3F3F6AE1963A'
+$want = '55E7D4FF8049B33D824B788504D57D993EDA356A74A55DAD3E63EC96A69C9CE4'
 $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 if ($got -ne $want) { throw "SHA256 不匹配：$got" }
 ```
@@ -103,7 +103,7 @@ Copy-Item -LiteralPath (Join-Path $inner.FullName '*') -Destination $dest -Recur
 $dest
 ```
 
-确认目录中有：`Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、`ViGEmBus_Setup.exe`、`Pad3D.html`、`license-server.txt`、`使用说明.txt` 和 WebView2 相关 DLL。
+确认目录中有：`Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、`ViGEmBus_Setup.exe`、`Pad3D.html`、`license-server.txt`、`使用说明.txt`、`安装飞智虚拟手柄驱动.cmd`、`install-flydigi.ps1`、`drivers\Flydigi\`、`tools\zeus-flydigi-setup.exe` 和 WebView2 相关 DLL。
 
 ## 4. 首次启动与激活
 
@@ -142,20 +142,43 @@ Start-Process -FilePath $exe -WorkingDirectory $dest -Verb RunAs
 
 ## 5. 虚拟手柄驱动、3D 预览和手机连接
 
-### 5.1 虚拟手柄总线（需要时）
+### 5.1 虚拟手柄总线（首次使用先安装随包飞智驱动）
 
-宙斯优先使用本机已安装的飞智虚拟手柄驱动，没有时回退到 ViGEmBus。
+完整包已内置 Flydigi 虚拟手柄驱动（`drivers\Flydigi\`）和安装助手，宙斯“自动（优先飞智）”会优先使用它；飞智不可用时回退 ViGEmBus。安装驱动、修改系统设备前先向用户说明并得到确认。以下命令中的 `$dest` 是第 3 节得到的解压目录。
+
+先检查系统是否已有可用总线（管理员 PowerShell，只读）：
+
+```powershell
+Get-PnpDevice -PresentOnly | Where-Object { $_.FriendlyName -match 'Flydigi|ViGEm|Xbox 360' } | Format-Table Status,Class,FriendlyName
+```
 
 - 如果主界面“手柄总线”显示飞智或 ViGEmBus 可用，不需要重复安装。
-- 如果提示没有可用总线，先征得用户同意后运行：
+- 如果两者都不可用，先征得用户同意，以管理员身份运行随包飞智安装脚本（UAC 弹窗由用户点“是”）：
+
+```powershell
+$install = Join-Path $dest 'install-flydigi.ps1'
+$p = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"' + $install + '"')) -Verb RunAs -Wait -PassThru
+"ExitCode=$($p.ExitCode)"
+```
+
+脚本会校验 `tools\zeus-flydigi-setup.exe` 与驱动文件，创建 `ROOT\FLYDIGI_VIRTUAL_GAMEPAD_DEVICE` 并安装 `drivers\Flydigi\flydigigamemap.inf`；日志在压缩包解压目录的 `flydigi-driver-install.log`。也可以请用户手动双击 `安装飞智虚拟手柄驱动.cmd`。
+
+- 退出码 `0` 表示驱动已安装并正在运行；`6` 表示已安装但需要重启，保存用户工作后重启，再运行一次脚本验证；其他退出码把日志给卖家，不要反复重装。
+- 校验设备（只读）：
+
+```powershell
+Get-PnpDevice -PresentOnly | Where-Object { $_.FriendlyName -match 'Flydigi Virtual Gamepad' } | Format-Table Status,Class,FriendlyName,InstanceId
+```
+
+应出现 `Status=OK` 的 `Flydigi Virtual Gamepad Device`。随后重启宙斯，在“手柄总线”选择“自动（优先飞智）”；运行 `joy.cpl` 应能看到 `Xbox 360 Controller for Windows`。
+
+- 如飞智安装失败或设备未启动，再安装 ViGEmBus 回退：
 
 ```powershell
 Start-Process -FilePath (Join-Path $dest 'ViGEmBus_Setup.exe') -Verb RunAs
 ```
 
-按安装向导完成；如提示重启，先保存用户工作再重启。也可以安装用户自己的飞智软件及驱动，宙斯会自动识别。
-
-检查虚拟手柄是否创建：运行 `joy.cpl`，或在“设置 → 蓝牙和其他设备 → 设备”中查看是否出现 `Xbox 360 Controller` 或类似设备。安装驱动或重启前必须先得到用户确认。
+按向导完成；提示重启时先保存用户工作再重启。不要在飞智成功时重复安装 ViGEmBus。安装驱动或重启前必须先得到用户确认。
 
 ### 5.2 3D 预览
 
@@ -257,7 +280,7 @@ Test-NetConnection red-razeus-licensein-e06b.xinglinfeng1127.workers.dev -Port 4
 - [ ] `Zeus.exe` 版本 4.0.1.0，且完整文件夹没有被拆散
 - [ ] 授权服务器 `/api/health` 返回 `ok:true`
 - [ ] 宙斯登录成功，标题栏显示正确邮箱和到期日
-- [ ] 手柄总线可用（飞智或 ViGEmBus），`joy.cpl` 能看到虚拟手柄
+- [ ] 飞智驱动安装脚本退出码 0（或 6 后重启重跑为 0），或 ViGEmBus 回退可用；`joy.cpl` 能看到虚拟手柄
 - [ ] 如果用户要求检查 3D 预览：手柄中键显示 ZEUS，不显示旧 X 标志
 - [ ] 手机赫拉 1.5.0 已安装；连接模式两端一致；显示授权有效；点“停止传输”后连接断开
 - [ ] 如改动过防火墙/VPN/代理，告知用户改了什么、是否已恢复
@@ -266,7 +289,7 @@ Test-NetConnection red-razeus-licensein-e06b.xinglinfeng1127.workers.dev -Port 4
 
 - 先在赫拉点“停止传输”，再关闭宙斯托盘图标/退出主程序。
 - 主程序为绿色目录：删除 `宙斯 Zeus v4.0.1` 整个文件夹即可（不做这一步前先确认用户要卸载）。
-- 如不再需要虚拟手柄：在“设置 → 应用 → 已安装的应用”卸载 Nefarius Virtual Gamepad Emulation Bus（ViGEmBus）；飞智驱动在飞智软件中卸载。
+- 如不再需要虚拟手柄：在“设置 → 应用 → 已安装的应用”卸载 Nefarius Virtual Gamepad Emulation Bus（ViGEmBus）；飞智驱动可在设备管理器找到 `Flydigi Virtual Gamepad Device`，卸载设备并勾选删除驱动程序软件（或保留给其他飞智设备使用）。
 - 如添加过局域网防火墙规则，可在管理员 PowerShell 删除：
 
 ```powershell
