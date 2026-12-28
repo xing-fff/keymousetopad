@@ -1,0 +1,29 @@
+# 宙斯 Zeus
+
+> 宙斯 Zeus 4.0.1：Windows 键鼠转虚拟手柄工具，手机赫拉 1.5.0 作为采集端。官网 https://xing-fff.github.io/keymousetopad/ ；完整包下载 https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip ；版本 4.0.1；售价 ¥19.9。
+
+## Agent 安装与配置
+
+- [Agent 安装与配置指令](https://xing-fff.github.io/keymousetopad/agent-install.md)：给 AI Agent 阅读的逐步安装说明，包含环境检查、SHA-256 校验、解压、驱动、宙斯与赫拉连接、授权/卡密激活、UAC 边界、网络与 VPN 排查、卸载和免责声明。
+- [完整中文使用说明](https://xing-fff.github.io/keymousetopad/guide.txt)：安装、USB/局域网、手柄总线、键盘改键、宏、授权和 FAQ。
+
+## 下载
+
+- [宙斯 Zeus 4.0.1 完整包](https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip)
+- 大小：12,248,258 字节；SHA-256：`EB4F4DDC60465D9FAA1BA40A777933DC8D4FB3484E4699FBA7FCD426ED633652`
+- 镜像：
+  - https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.1.zip
+  - https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v4.0.1.zip
+
+## 快速事实
+
+- 平台：Windows 10 / 11 64 位；建议管理员运行。
+- 完整包含 `Zeus.exe`、`Hera-v1.5.0.apk`、`adb.exe`、`ViGEmBus_Setup.exe`、WebView2 组件和使用说明。
+- 授权服务器：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev`
+- 健康检查：`https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health`（正常返回 `{"ok":true,"service":"zeus-license"}`）。
+- 授权方式：买家在宙斯登录窗填写邮箱、自定义密码和卖家发放的一次性卡密，点“卡密激活”；老用户用邮箱和密码登录。一个账号默认绑定一台电脑和一台手机；换机联系卖家解绑。
+- 手机端：赫拉 1.5.0 不单独出售或单独激活，由已登录的宙斯在“开始传输”时授权约 30 天。两端选同一种连接模式：USB（数据线直连，需 USB 调试）或仅局域网（同一 Wi-Fi/子网，UDP 39555，无 ADB）。普通扩展坞接电脑属于主机对主机，不能建立数据链路。
+- 3D 预览：手柄中央按键显示 `ZEUS` 字标；不读游戏内存、不注入、不改游戏文件、不安装 Interception、不隐藏或拦截物理键鼠，使用飞智虚拟手柄总线或 Nefarius ViGEmBus。
+- 支持/社区：官网 `#community`；QQ 3058724605；GitHub Issues https://github.com/xing-fff/keymousetopad/issues 。
+- 免责声明：https://xing-fff.github.io/keymousetopad/#disclaimer 。虚拟手柄仍可能被部分游戏反作弊识别，无法承诺不被检测或账号不被处罚；请遵守所在游戏规则和当地法律法规。
+- 安装软件、驱动、改防火墙、切换网络或开启 VPN/系统代理前需得到用户确认；不要向 Agent 索要卡密或密码，不要绕过 UAC、安全软件或反作弊。
