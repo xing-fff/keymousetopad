@@ -426,8 +426,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
     </div>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>通用输入映射工作台</span><span>虚拟 Xbox 360 手柄</span><span>游戏配置 · 切换 / 导入导出</span><span>21 键自定义</span><span>内置宏录制</span><span>60–500 Hz 输出</span><span>手机赫拉 · USB / 局域网</span><span>卡密自助激活</span>
-        <span>通用输入映射工作台</span><span>虚拟 Xbox 360 手柄</span><span>游戏配置 · 切换 / 导入导出</span><span>21 键自定义</span><span>内置宏录制</span><span>60–500 Hz 输出</span><span>手机赫拉 · USB / 局域网</span><span>卡密自助激活</span>
+        <span>通用输入映射工作台</span><span>虚拟 Xbox 360 手柄</span><span>游戏配置 · 切换 / 导入导出</span><span>21 键自定义</span><span>内置宏录制</span><span>125–1000 Hz 输出</span><span>手机赫拉 · USB / 局域网</span><span>卡密自助激活</span>
+        <span>通用输入映射工作台</span><span>虚拟 Xbox 360 手柄</span><span>游戏配置 · 切换 / 导入导出</span><span>21 键自定义</span><span>内置宏录制</span><span>125–1000 Hz 输出</span><span>手机赫拉 · USB / 局域网</span><span>卡密自助激活</span>
       </div>
     </div>
   </section>
@@ -488,8 +488,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2.2-5.5 4 12 2.4-6.5H21"/></svg></div>
-          <h3>60–500 Hz 输出频率</h3>
-          <p>默认 125 Hz，低配也稳；追求更跟手可上调到 250 Hz 或更高，按你的电脑和网络环境来。</p>
+          <h3>125–1000 Hz 输出频率</h3>
+          <p>默认 1000 Hz，混合等待减少 1ms 定时睡眠抖动；也可在 125 / 250 / 500 / 1000 Hz 中按电脑和网络环境切换。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5l14 7.2-6.3 1.5-1.7 6.2z"/><path d="M14 14l4.5 4.5"/></svg></div>
@@ -559,6 +559,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 38px;background:rgba(4,4,
             <li>3D 手柄：中央引导键由圆圈+X 改为 ZEUS 字标。</li>
             <li>旧版清理与完整包驱动：移除旧离线授权代码与生成器、旧手机桥接测试文件名回退、旧单实例名和测试预览文案；完整包内置飞智虚拟手柄驱动、安装助手和一键安装/校验脚本，另保留 ViGEmBus 作为回退。</li>
             <li>定位与官网：程序副标题从“通用转换器”更新为“通用输入映射”，官网改用通用输入映射工作台定位，并替换为当前版本实机截图。</li>
+            <li>1000 Hz 与混合等待：输出频率默认改为 1000 Hz，PreciseWait 改为先睡眠、最后约 1.2ms 自旋的混合等待，减少 1ms 定时睡眠抖动；赫拉 APK 发送线程批量 drain 队列，降低局域网连续移动排队延迟。</li>
           </ul>
         </article>
         <article class="update-card reveal">
