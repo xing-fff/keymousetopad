@@ -1,17 +1,17 @@
----
-title: 宙斯 Zeus 4.0.1 — Agent 安装与配置指令
-version: 4.0.1
+﻿---
+title: 宙斯 Zeus 4.0.2 — Agent 安装与配置指令
+version: 4.0.2
 language: zh-CN
 canonical: https://xing-fff.github.io/keymousetopad/agent-install.md
 homepage: https://xing-fff.github.io/keymousetopad/
-download: https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip
+download: https://xing-fff.github.io/keymousetopad/zeus-v4.0.2.zip
 sha256: 55E7D4FF8049B33D824B788504D57D993EDA356A74A55DAD3E63EC96A69C9CE4
 license_server: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev
 license_health: https://red-razeus-licensein-e06b.xinglinfeng1127.workers.dev/api/health
 updated: 2026-12-29
 ---
 
-# 宙斯 Zeus 4.0.1 — Agent 安装与配置指令
+# 宙斯 Zeus 4.0.2 — Agent 安装与配置指令
 
 这是一份写给 AI Agent 和买家共用的安装说明。Agent 应先完整读完本文件，再开始检查环境；每一步涉及安装软件、安装驱动、修改防火墙、开启 VPN/代理或重启电脑时，都要先向用户说明并得到确认。
 
@@ -62,16 +62,16 @@ Invoke-RestMethod -Uri "$server/api/health" -TimeoutSec 15 | ConvertTo-Json -Com
 
 优先从官网下载。官方地址打不开时，再依次使用下面的镜像：
 
-- 官网：`https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip`
-- jsDelivr：`https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.1.zip`
-- gh-proxy：`https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v4.0.1.zip`
+- 官网：`https://xing-fff.github.io/keymousetopad/zeus-v4.0.2.zip`
+- jsDelivr：`https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.2.zip`
+- gh-proxy：`https://gh-proxy.com/https://github.com/xing-fff/keymousetopad/raw/main/zeus-v4.0.2.zip`
 
 PowerShell 下载并校验：
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$zip = Join-Path $env:USERPROFILE 'Downloads\zeus-v4.0.1.zip'
-Invoke-WebRequest -Uri 'https://xing-fff.github.io/keymousetopad/zeus-v4.0.1.zip' -OutFile $zip
+$zip = Join-Path $env:USERPROFILE 'Downloads\zeus-v4.0.2.zip'
+Invoke-WebRequest -Uri 'https://xing-fff.github.io/keymousetopad/zeus-v4.0.2.zip' -OutFile $zip
 $want = '55E7D4FF8049B33D824B788504D57D993EDA356A74A55DAD3E63EC96A69C9CE4'
 $got = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 if ($got -ne $want) { throw "SHA256 不匹配：$got" }
@@ -80,8 +80,8 @@ if ($got -ne $want) { throw "SHA256 不匹配：$got" }
 若 `Invoke-WebRequest` 因代理或 TLS 失败，可改用：
 
 ```powershell
-curl.exe -L --fail --retry 2 -o "$env:USERPROFILE\Downloads\zeus-v4.0.1.zip" `
-  "https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.1.zip"
+curl.exe -L --fail --retry 2 -o "$env:USERPROFILE\Downloads\zeus-v4.0.2.zip" `
+  "https://gcore.jsdelivr.net/gh/xing-fff/keymousetopad@main/zeus-v4.0.2.zip"
 ```
 
 校验哈希必须一致；不一致就停止，不要运行。
@@ -277,7 +277,7 @@ Test-NetConnection red-razeus-licensein-e06b.xinglinfeng1127.workers.dev -Port 4
 
 - [ ] Windows 版本/位数，安装路径 `C:\Users\<用户名>\Desktop\宙斯 Zeus v4.0.1`（或用户选择的路径）
 - [ ] 压缩包 SHA-256 校验一致
-- [ ] `Zeus.exe` 版本 4.0.1.0，且完整文件夹没有被拆散
+- [ ] `Zeus.exe` 版本 4.0.2.0，且完整文件夹没有被拆散
 - [ ] 授权服务器 `/api/health` 返回 `ok:true`
 - [ ] 宙斯登录成功，标题栏显示正确邮箱和到期日
 - [ ] 飞智驱动安装脚本退出码 0（或 6 后重启重跑为 0），或 ViGEmBus 回退可用；`joy.cpl` 能看到虚拟手柄
@@ -305,3 +305,4 @@ Remove-NetFirewallRule -DisplayName 'Zeus Hera UDP 39555'
 - 问题反馈：<https://github.com/xing-fff/keymousetopad/issues>
 
 **免责声明**：本软件仅用于个人学习、娱乐和手柄映射测试。请遵守所在游戏、平台和设备的用户协议及当地法律法规，不要用于外挂、作弊、代练或商业牟利。宙斯通过虚拟手柄总线输出信号，不读内存、不注入、不改游戏文件、不隐藏物理键鼠，但虚拟手柄仍可能被部分游戏反作弊识别，任何软件都无法承诺不被检测或账号不被处罚。在线激活依赖第三方云服务和网络连通性，服务中断或网络受限可能影响登录与续期。完整免责声明见 <https://xing-fff.github.io/keymousetopad/#disclaimer>。
+
